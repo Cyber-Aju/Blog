@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Learnings of the Day 06/12 | Loner Bytes</title>
+<meta name="keywords" content="git, github, wsl2, cmake, cpp, docker, devops">
+<meta name="description" content="Part 1: Git &amp; GitHub Fundamentals 1. What does -M mean in git branch -M? Answer:
+-M is shorthand for --move --force.
+It renames the current branch (for example, master → main) and overwrites any existing branch with that target name without stopping for confirmation.
+Remember to push the new branch to update the remote repository:
+git push -u origin main 2. Why did git push fail with Password authentication is not supported and then 403 Permission denied?">
+<meta name="author" content="Ajmal Akram">
+<link rel="canonical" href="https://Cyber-Aju.github.io/Blog/posts/devops_day01_061226/">
+<link crossorigin="anonymous" href="/Blog/assets/css/stylesheet.5cfc680b1eeaeef9efbced92d46c2a9e876b72ee14fba85846afc4cff9e6e6f8.css" integrity="sha256-XPxoCx7q7vnvvO2S1Gwqnodrcu4U&#43;6hYRq/Ez/nm5vg=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/Blog/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+    onload="hljs.initHighlightingOnLoad();"></script>
+<link rel="icon" href="https://Cyber-Aju.github.io/Blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://Cyber-Aju.github.io/Blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://Cyber-Aju.github.io/Blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://Cyber-Aju.github.io/Blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://Cyber-Aju.github.io/Blog/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript><meta property="og:title" content="Learnings of the Day 06/12" />
+<meta property="og:description" content="Part 1: Git &amp; GitHub Fundamentals 1. What does -M mean in git branch -M? Answer:
+-M is shorthand for --move --force.
+It renames the current branch (for example, master → main) and overwrites any existing branch with that target name without stopping for confirmation.
+Remember to push the new branch to update the remote repository:
+git push -u origin main 2. Why did git push fail with Password authentication is not supported and then 403 Permission denied?" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://Cyber-Aju.github.io/Blog/posts/devops_day01_061226/" /><meta property="article:section" content="posts" />
+<meta property="article:published_time" content="2026-12-06T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-06T00:00:00+00:00" />
+
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Learnings of the Day 06/12"/>
+<meta name="twitter:description" content="Part 1: Git &amp; GitHub Fundamentals 1. What does -M mean in git branch -M? Answer:
+-M is shorthand for --move --force.
+It renames the current branch (for example, master → main) and overwrites any existing branch with that target name without stopping for confirmation.
+Remember to push the new branch to update the remote repository:
+git push -u origin main 2. Why did git push fail with Password authentication is not supported and then 403 Permission denied?"/>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://Cyber-Aju.github.io/Blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Learnings of the Day 06/12",
+      "item": "https://Cyber-Aju.github.io/Blog/posts/devops_day01_061226/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Learnings of the Day 06/12",
+  "name": "Learnings of the Day 06\/12",
+  "description": "Part 1: Git \u0026amp; GitHub Fundamentals 1. What does -M mean in git branch -M? Answer:\n-M is shorthand for --move --force.\nIt renames the current branch (for example, master → main) and overwrites any existing branch with that target name without stopping for confirmation.\nRemember to push the new branch to update the remote repository:\ngit push -u origin main 2. Why did git push fail with Password authentication is not supported and then 403 Permission denied?",
+  "keywords": [
+    "git", "github", "wsl2", "cmake", "cpp", "docker", "devops"
+  ],
+  "articleBody": "Part 1: Git \u0026 GitHub Fundamentals 1. What does -M mean in git branch -M? Answer:\n-M is shorthand for --move --force.\nIt renames the current branch (for example, master → main) and overwrites any existing branch with that target name without stopping for confirmation.\nRemember to push the new branch to update the remote repository:\ngit push -u origin main 2. Why did git push fail with Password authentication is not supported and then 403 Permission denied? Answer:\nGitHub requires a Personal Access Token (PAT) or SSH key instead of your account password for Git over HTTPS.\nWhen you first generated a Fine-grained PAT:\nIt authenticated your GitHub login (Cyber-Aju). However, it lacked the necessary repository permissions, resulting in a 403 Permission denied error. Granting repository access to aws-devops-local-lab and setting:\nRepository access: Only select repositories Repository: aws-devops-local-lab Permissions: Contents → Read and write resolved the issue.\n3. Classic Tokens vs. Fine-Grained Tokens — Differences, Permissions \u0026 Use Cases Answer:\nFine-Grained Personal Access Tokens (Recommended Default) Scoped to specific repositories or a single repository. Support granular read/write permissions. Permissions include Contents, Issues, Pull Requests, Actions, Workflows, Secrets/Variables, and Administration. Enforce expiration dates. Follow the principle of least privilege. Classic Personal Access Tokens Use broad permission scopes such as repo. A scope like repo can grant extensive access across your public and private repositories. Do not split permissions into individual capabilities like Contents vs. Issues. Useful for legacy tools or APIs that do not support fine-grained tokens. Conclusion: Prefer Fine-Grained PATs because they provide better security and more precise access control.\n4. Key GitHub Repository Areas for Software Engineers Answer:\nFeature Purpose Issues Track bugs, tasks, and feature requests before or during development. Pull Requests (PRs) Propose merging a feature/fix branch into main with line-by-line code review and automated status checks. Workflows (GitHub Actions) Automate tests, builds, and deployments using YAML pipelines. Secrets Store encrypted credentials such as API keys and cloud tokens. Variables Store non-sensitive configuration such as AWS_REGION and environment names. Administration Manage repository settings, collaborator permissions, and branch protection rules. GitHub Actions Workflow files are stored inside:\n.github/ └── workflows/ ├── build.yml └── deploy.yml They can execute automatically on events such as:\npush pull_request Scheduled events Manual workflow dispatch Branch Protection Branch protection rules help enforce development standards, such as:\nRequiring Pull Request reviews. Requiring automated checks to pass. Preventing direct pushes to main. 5. What are GitHub Gists and how can you use them effectively? Answer:\nA GitHub Gist (gist.github.com) is a lightweight Git repository designed for sharing individual code snippets, scripts, logs, and reference notes.\nUnlike regular repositories, Gists are designed for small collections of files rather than full project structures.\nImportant Characteristics Support Git version history. Can contain multiple files. Do not provide the full repository workflow of Issues, Pull Requests, or GitHub Actions. Can be public or secret (unlisted). Security rule: Secret Gists are not private. Anyone with the link can view them. Never store tokens, passwords, or .env secrets in Gists.\nPractical Use Cases Store reusable command cheat sheets (docker-commands.md). Share clean error logs when troubleshooting. Maintain reusable scripts. Fetch raw setup scripts using curl. Create Gists directly from WSL2 using GitHub CLI: gh gist create docker-commands.md Part 2: WSL2 Environment \u0026 CMake Build System 6. How to fix a forgotten WSL2 sudo password \u0026 can C++ tools run inside Docker? Answer:\nReset a forgotten WSL2 password Open Windows PowerShell and execute:\nwsl -d Ubuntu -u root -- passwd aju_bytes This starts Ubuntu as the root user and allows you to reset the password for aju_bytes.\nCan C++ tools run inside Docker? Yes!\nInstalling g++, cmake, and cpp-httplib inside a Dockerfile makes your build environment reproducible across:\nDifferent development machines. CI/CD pipelines. Production build environments. You can keep Git on your host WSL2 environment while using Docker as an isolated C++ build environment.\n7. What is CMake? Purpose, Advantages, Disadvantages \u0026 Alternatives Answer:\nCMake is a meta-build system.\nInstead of manually writing platform-specific Makefiles or Visual Studio project files, you describe your project, targets, and dependencies inside CMakeLists.txt.\nCMake then generates native build files for your operating system and compiler.\nHow CMake works Source Code | v CMakeLists.txt | v CMake Configure | v Build Generator | +-----+------+ | | v v Makefile Ninja | | +------+-----+ | v C++ Compiler | v Executable Advantages Cross-platform portability. Supports different compilers and operating systems. Clean out-of-source builds using a separate build/ directory. Target-based dependency management. Supports dependency management through FetchContent. Widely adopted by C++ projects and IDEs. Disadvantages Verbose DSL syntax. Confusion between legacy and modern CMake commands. Host-dependent configuration can make builds less reproducible compared with hermetic build systems. Alternatives Tool Purpose Bazel Large multi-language monorepos, hermetic builds, and remote caching. Meson Modern syntax and fast C/C++ builds. Ninja Fast, low-level build backend often used with CMake or Meson. GNU Make Traditional build automation tool. Important: Ninja is primarily a build backend, whereas CMake is a meta-build system. They are not direct equivalents.\n8. Important CMake Commands, Debugging Value \u0026 Why -j1 vs. -j2 Answer:\nConfigure the project cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -S . → Source directory. -B build → Build directory. CMAKE_BUILD_TYPE=Release → Optimized build configuration. For debugging:\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Debug Debug builds generally include debugging symbols and disable some optimizations.\nBuild the project cmake --build build -j2 --build build → Builds the configured project. -j2 → Runs two build jobs in parallel. Enable verbose output cmake --build build --verbose This displays the underlying compiler commands and flags.\nWhy is this useful for debugging? Control Debug vs. Release compiler settings. Inspect compiler flags. Enable warnings such as -Wall, -Wextra, and -Wpedantic. Preserve debugging symbols. Identify compilation errors more easily. Difference between -j1 and -j2 Command Meaning -j1 Runs one build job at a time (serial execution). -j2 Runs up to two build jobs in parallel. When to use:\n-j1: Useful when RAM is limited or you want simpler sequential build output. -j2: Provides better compilation speed while keeping resource usage relatively moderate. Part 3: C++ Networking \u0026 Language Concepts 9. Why const char* with std::getenv(...) instead of std::string, and what does char* mean? Answer:\nWhat is char*? char* is a pointer that stores the memory address of a C-style character array.\nA C-style string is a sequence of characters terminated by a null character ('\\0').\nExample:\nchar name[] = \"Ajmal\"; char* ptr = name; Here, ptr stores the address of the first character in name.\nWhat is const char*? const char* means a pointer to characters that should not be modified through that pointer.\nconst char* name = \"Ajmal\"; You can read the characters, but you cannot modify them through name.\nWhy use std::getenv()? std::getenv() retrieves an environment variable.\nExample:\n#include #include #include int main() { const char* port_env = std::getenv(\"APP_PORT\"); std::string port = port_env ? port_env : \"8080\"; std::cout \u003c\u003c \"Port: \" \u003c\u003c port \u003c\u003c std::endl; return 0; } Important: std::getenv() returns nullptr if the environment variable does not exist.\nPassing nullptr directly into a std::string constructor is invalid and can cause undefined behavior.\nTherefore, check for nullptr before constructing the string.\n10. How to pass APP_SERVER_NAME via Dockerfile ENV and docker run -e Answer:\nDockerfile ENV APP_SERVER_NAME=app-server This sets the default environment variable inside the image.\nRuntime override docker run -e APP_SERVER_NAME=app-server-1 devops-cpp-app:1.0 The runtime value overrides the default Dockerfile value.\nWhy is this useful? You can run multiple containers using the same image but give each container a different identity.\nExample:\ndocker run -d \\ --name app-server-1 \\ -e APP_SERVER_NAME=app-server-1 \\ -p 8081:8080 \\ devops-cpp-app:1.0 docker run -d \\ --name app-server-2 \\ -e APP_SERVER_NAME=app-server-2 \\ -p 8082:8080 \\ devops-cpp-app:1.0 Both containers use the same image but have different environment variables and host ports.\n11. What does std::stoi mean and why is it important? Answer:\nstd::stoi means String to Integer.\nIt converts numeric text into an integer.\nExample:\n#include #include int main() { std::string port_str = \"8080\"; int port = std::stoi(port_str); std::cout \u003c\u003c port \u003c\u003c std::endl; return 0; } Output:\n8080 Why is it important? Environment variables are retrieved as strings.\nHowever, networking operations often require numeric values, such as:\nServer ports. Connection timeouts. Retry counts. Configuration limits. Error handling std::stoi() can throw exceptions:\nstd::invalid_argument → Input does not contain a valid integer. std::out_of_range → Converted value is outside the range of int. Example:\ntry { int port = std::stoi(port_str); } catch (const std::invalid_argument\u0026 e) { std::cerr \u003c\u003c \"Invalid port value\\n\"; } catch (const std::out_of_range\u0026 e) { std::cerr \u003c\u003c \"Port value out of range\\n\"; } For external configuration, always validate the resulting port range as well.\n12. What does std::cerr mean? Answer:\nstd::cerr means Character Error.\nIt is an output stream used for error messages and diagnostic information.\nExample:\n#include int main() { std::cout \u003c\u003c \"Application started\\n\"; std::cerr \u003c\u003c \"Error: Invalid configuration\\n\"; return 0; } Difference between std::cout and std::cerr Feature std::cout std::cerr Purpose Normal output Error messages Stream stdout stderr Buffering Usually buffered Unbuffered by default Use case Application output Diagnostics and errors Why is this useful?\nSeparating normal application output from error messages makes logging and troubleshooting easier.\nFor example, you can redirect them separately:\n./devops_app \u003e output.log 2\u003e error.log 13. Why bind the server to 0.0.0.0 instead of 127.0.0.1? Answer:\nThis is an important networking concept when running applications inside Docker.\n127.0.0.1 — Localhost Refers to the loopback interface. Accepts connections only from within the same network namespace. Other containers and the Docker host cannot directly reach a service listening only on this address through normal port publishing. 0.0.0.0 — All IPv4 interfaces Tells the application to listen on all available IPv4 network interfaces. Allows Docker port publishing and reverse proxies such as Nginx to reach the application. Example:\nserver.listen(\"0.0.0.0\", 8080); Docker command:\ndocker run -p 8081:8080 devops-cpp-app:1.0 How the connection works Browser | v localhost:8081 | v Docker Port Mapping | v Container Port 8080 | v Application Listening on 0.0.0.0 Remember:\n127.0.0.1 means localhost inside the container, while 0.0.0.0 allows the application to accept connections through its container network interfaces.\nPart 4: Docker Architecture, Multi-Stage Builds \u0026 Commands 14. Dockerfile, FROM debian:bookworm-slim, Multi-Stage Builds \u0026 USER 10001:10001 Answer:\nWhat is a Dockerfile? A Dockerfile is a text file containing instructions for building a Docker image.\nIt defines:\nBase image. Required packages. Application source code. Build instructions. Environment variables. Default startup command. Runtime user. What is FROM debian:bookworm-slim? FROM debian:bookworm-slim It uses Debian 12 (Bookworm) Slim as the base image.\nThe Slim variant excludes many unnecessary packages and files, helping reduce image size.\nBenefits:\nSmaller image. Reduced attack surface. Fewer unnecessary dependencies. What are Multi-Stage Builds? Multi-stage builds allow us to use multiple stages in one Dockerfile.\nFor example:\nStage 1: Builder\nInstall build-essential. Install CMake. Install Git. Compile the C++ application. Generate the executable. Stage 2: Runtime\nStart with a minimal Debian image. Copy only the compiled executable. Run the application without carrying the build tools into the final image. Multi-Stage Build Architecture Dockerfile | v +------------------+ | Builder Stage | | | | CMake | | g++ | | Git | | Source Code | +------------------+ | v Compile C++ | v devops_app | v +------------------+ | Runtime Stage | | | | Debian Slim | | Application | | Runtime Libraries| +------------------+ | v Final Image Example:\n# Stage 1: Builder FROM debian:bookworm AS builder RUN apt-get update \u0026\u0026 apt-get install -y \\ build-essential \\ cmake \\ git \\ \u0026\u0026 rm -rf /var/lib/apt/lists/* WORKDIR /app COPY . . RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release RUN cmake --build build -j2 # Stage 2: Runtime FROM debian:bookworm-slim WORKDIR /app COPY --from=builder /app/build/devops_app /app/devops_app USER 10001:10001 EXPOSE 8080 CMD [\"/app/devops_app\"] What does USER 10001:10001 mean? USER 10001:10001 It instructs Docker to run the application as:\nUID 10001 → User ID. GID 10001 → Group ID. By default, many containers run as root (UID 0).\nRunning as a non-root user improves security by limiting the privileges available to the application.\nImportant: Ensure the application has permission to access its required files and directories.\n15. Breakdown of docker run Flags \u0026 Essential Docker Commands Answer:\nConsider this command:\ndocker run -d \\ --name app-server-1 \\ -e APP_SERVER_NAME=app-server-1 \\ -p 8081:8080 \\ devops-cpp-app:1.0 Breakdown of Docker Flags Flag / Argument Meaning docker run Creates and starts a container. -d Runs the container in detached mode (background). --name Assigns a readable container name. -e Injects an environment variable. -p 8081:8080 Maps host port 8081 to container port 8080. devops-cpp-app:1.0 Specifies the image name and tag. Understanding Port Mapping HOST MACHINE Port 8081 | v +-------------+ | Docker | | Port Mapping| +-------------+ | v CONTAINER Port 8080 | v C++ Application When you access:\nhttp://localhost:8081 Docker forwards the connection to port 8080 inside the container.\nHow Docker Works Internally Docker uses several Linux kernel features:\n1. Namespaces — Isolation\nNamespaces isolate container resources, including:\nProcess IDs. Network interfaces. Mount points. Hostnames. Inter-process communication. 2. cgroups — Resource Management\nControl Groups manage and limit container resource consumption, including:\nCPU. Memory. I/O. 3. Layered Image Filesystem\nDocker images are built from multiple filesystem layers.\nEach Dockerfile instruction that creates filesystem changes can contribute a layer to the resulting image.\nLayers are reused and cached where possible, reducing unnecessary downloads and rebuilds.\n4. Containers\nA container is a running instance of an image with its own writable container layer and isolated runtime environment.\nContainers share the host Linux kernel instead of booting separate guest operating systems.\nEssential Docker Commands Command Purpose docker ps List running containers. docker ps -a List all containers, including stopped ones. docker images List downloaded/built images. docker pull nginx Download an image from a registry. docker build -t app:1.0 . Build an image from a Dockerfile. docker run Create and start a container. docker logs -f Follow container logs. docker exec -it sh Open an interactive shell inside a container. docker inspect Display detailed container information. docker stop Stop a running container. docker start Start an existing stopped container. docker rm Remove a stopped container. docker rmi Remove an image. docker network create Create a Docker network. Important Docker Concepts to Remember Concept Purpose Image Read-only template used to create containers. Container Running or stopped instance of an image. Registry Stores and distributes Docker images (e.g., Docker Hub). Network Enables communication between containers and external systems. Volume Provides persistent storage that survives container removal. Dockerfile Instructions used to build an image. Docker Engine Builds and manages images, containers, networks, and volumes. Image vs. Container:\nAn image is like a blueprint, whereas a container is an instance created from that blueprint.\nFor example, one image can be used to create multiple containers with different names, ports, and environment variables.\nKey Takeaways Today’s learning covered four major areas:\nGit \u0026 GitHub: Branch management, PAT authentication, repository permissions, Pull Requests, GitHub Actions, and Gists. WSL2 \u0026 CMake: Linux development environment, CMake configuration, build systems, and compiler debugging. C++ Networking: Environment variables, pointers, string conversion, error handling, and server binding. Docker: Dockerfiles, multi-stage builds, non-root containers, port mapping, namespaces, cgroups, and essential commands. Next learning focus: Docker Images vs. Containers in depth, Docker Networks, Docker Volumes, and how multiple C++ application containers communicate through Nginx.\n",
+  "wordCount" : "2543",
+  "inLanguage": "en",
+  "datePublished": "2026-12-06T00:00:00Z",
+  "dateModified": "2026-12-06T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Ajmal Akram"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://Cyber-Aju.github.io/Blog/posts/devops_day01_061226/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Loner Bytes",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://Cyber-Aju.github.io/Blog/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://Cyber-Aju.github.io/Blog/" accesskey="h" title="Loner Bytes (Alt + H)">Loner Bytes</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://Cyber-Aju.github.io/Blog/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://Cyber-Aju.github.io/Blog/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://Cyber-Aju.github.io/Blog/archives/" title="Archives">
+                    <span>Archives</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title">
+      Learnings of the Day 06/12
+    </h1>
+    <div class="post-meta"><span title='2026-12-06 00:00:00 +0000 UTC'>December 6, 2026</span>&nbsp;·&nbsp;12 min&nbsp;·&nbsp;Ajmal Akram
+
+</div>
+  </header> 
+  <div class="post-content"><h1 id="part-1-git--github-fundamentals">Part 1: Git &amp; GitHub Fundamentals<a hidden class="anchor" aria-hidden="true" href="#part-1-git--github-fundamentals">#</a></h1>
+<h2 id="1-what-does--m-mean-in-git-branch--m">1. What does <code>-M</code> mean in <code>git branch -M</code>?<a hidden class="anchor" aria-hidden="true" href="#1-what-does--m-mean-in-git-branch--m">#</a></h2>
+<p><strong>Answer:</strong></p>
+<p><code>-M</code> is shorthand for <code>--move --force</code>.</p>
+<p>It renames the current branch (for example, <code>master</code> → <code>main</code>) and overwrites any existing branch with that target name without stopping for confirmation.</p>
+<p>Remember to push the new branch to update the remote repository:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git push -u origin main
+</span></span></code></pre></div><h2 id="2-why-did-git-push-fail-with-password-authentication-is-not-supported-and-then-403-permission-denied">2. Why did <code>git push</code> fail with <code>Password authentication is not supported</code> and then <code>403 Permission denied</code>?<a hidden class="anchor" aria-hidden="true" href="#2-why-did-git-push-fail-with-password-authentication-is-not-supported-and-then-403-permission-denied">#</a></h2>
+<p><strong>Answer:</strong></p>
+<p>GitHub requires a Personal Access Token (PAT) or SSH key instead of your account password for Git over HTTPS.</p>
+<p>When you first generated a Fine-grained PAT:</p>
+<ul>
+<li>It authenticated your GitHub login (<code>Cyber-Aju</code>).</li>
+<li>However, it lacked the necessary repository permissions, resulting in a <code>403 Permission denied</code> error.</li>
+</ul>
+<p>Granting repository access to <code>aws-devops-local-lab</code> and setting:</p>
+<ul>
+<li>Repository access: <code>Only select repositories</code></li>
+<li>Repository: <code>aws-devops-local-lab</code></li>
+<li>Permissions: <code>Contents → Read and write</code></li>
+</ul>
+<p>resolved the issue.</p>
+<h2 id="3-classic-tokens-vs-fine-grained-tokens--differences-permissions--use-cases">3. Classic Tokens vs. Fine-Grained Tokens — Differences, Permissions &amp; Use Cases<a hidden class="anchor" aria-hidden="true" href="#3-classic-tokens-vs-fine-grained-tokens--differences-permissions--use-cases">#</a></h2>
+<p><strong>Answer:</strong></p>
+<h3 id="fine-grained-personal-access-tokens-recommended-default">Fine-Grained Personal Access Tokens (Recommended Default)<a hidden class="anchor" aria-hidden="true" href="#fine-grained-personal-access-tokens-recommended-default">#</a></h3>
+<ul>
+<li>Scoped to specific repositories or a single repository.</li>
+<li>Support granular read/write permissions.</li>
+<li>Permissions include Contents, Issues, Pull Requests, Actions, Workflows, Secrets/Variables, and Administration.</li>
+<li>Enforce expiration dates.</li>
+<li>Follow the principle of least privilege.</li>
+</ul>
+<h3 id="classic-personal-access-tokens">Classic Personal Access Tokens<a hidden class="anchor" aria-hidden="true" href="#classic-personal-access-tokens">#</a></h3>
+<ul>
+<li>Use broad permission scopes such as <code>repo</code>.</li>
+<li>A scope like <code>repo</code> can grant extensive access across your public and private repositories.</li>
+<li>Do not split permissions into individual capabilities like Contents vs. Issues.</li>
+<li>Useful for legacy tools or APIs that do not support fine-grained tokens.</li>
+</ul>
+<p><strong>Conclusion:</strong> Prefer Fine-Grained PATs because they provide better security and more precise access control.</p>
+<h2 id="4-key-github-repository-areas-for-software-engineers">4. Key GitHub Repository Areas for Software Engineers<a hidden class="anchor" aria-hidden="true" href="#4-key-github-repository-areas-for-software-engineers">#</a></h2>
+<p><strong>Answer:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Issues</td>
+<td>Track bugs, tasks, and feature requests before or during development.</td>
+</tr>
+<tr>
+<td>Pull Requests (PRs)</td>
+<td>Propose merging a feature/fix branch into <code>main</code> with line-by-line code review and automated status checks.</td>
+</tr>
+<tr>
+<td>Workflows (GitHub Actions)</td>
+<td>Automate tests, builds, and deployments using YAML pipelines.</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>Store encrypted credentials such as API keys and cloud tokens.</td>
+</tr>
+<tr>
+<td>Variables</td>
+<td>Store non-sensitive configuration such as <code>AWS_REGION</code> and environment names.</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>Manage repository settings, collaborator permissions, and branch protection rules.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="github-actions">GitHub Actions<a hidden class="anchor" aria-hidden="true" href="#github-actions">#</a></h3>
+<p>Workflow files are stored inside:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>.github/
+</span></span><span style="display:flex;"><span>└── workflows/
+</span></span><span style="display:flex;"><span>    ├── build.yml
+</span></span><span style="display:flex;"><span>    └── deploy.yml
+</span></span></code></pre></div><p>They can execute automatically on events such as:</p>
+<ul>
+<li><code>push</code></li>
+<li><code>pull_request</code></li>
+<li>Scheduled events</li>
+<li>Manual workflow dispatch</li>
+</ul>
+<h3 id="branch-protection">Branch Protection<a hidden class="anchor" aria-hidden="true" href="#branch-protection">#</a></h3>
+<p>Branch protection rules help enforce development standards, such as:</p>
+<ul>
+<li>Requiring Pull Request reviews.</li>
+<li>Requiring automated checks to pass.</li>
+<li>Preventing direct pushes to <code>main</code>.</li>
+</ul>
+<h2 id="5-what-are-github-gists-and-how-can-you-use-them-effectively">5. What are GitHub Gists and how can you use them effectively?<a hidden class="anchor" aria-hidden="true" href="#5-what-are-github-gists-and-how-can-you-use-them-effectively">#</a></h2>
+<p><strong>Answer:</strong></p>
+<p>A GitHub Gist (<code>gist.github.com</code>) is a lightweight Git repository designed for sharing individual code snippets, scripts, logs, and reference notes.</p>
+<p>Unlike regular repositories, Gists are designed for small collections of files rather than full project structures.</p>
+<h3 id="important-characteristics">Important Characteristics<a hidden class="anchor" aria-hidden="true" href="#important-characteristics">#</a></h3>
+<ul>
+<li>Support Git version history.</li>
+<li>Can contain multiple files.</li>
+<li>Do not provide the full repository workflow of Issues, Pull Requests, or GitHub Actions.</li>
+<li>Can be public or secret (unlisted).</li>
+</ul>
+<p><strong>Security rule:</strong> Secret Gists are not private. Anyone with the link can view them. Never store tokens, passwords, or <code>.env</code> secrets in Gists.</p>
+<h3 id="practical-use-cases">Practical Use Cases<a hidden class="anchor" aria-hidden="true" href="#practical-use-cases">#</a></h3>
+<ul>
+<li>Store reusable command cheat sheets (<code>docker-commands.md</code>).</li>
+<li>Share clean error logs when troubleshooting.</li>
+<li>Maintain reusable scripts.</li>
+<li>Fetch raw setup scripts using <code>curl</code>.</li>
+<li>Create Gists directly from WSL2 using GitHub CLI:</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>gh gist create docker-commands.md
+</span></span></code></pre></div><hr>
+<h1 id="part-2-wsl2-environment--cmake-build-system">Part 2: WSL2 Environment &amp; CMake Build System<a hidden class="anchor" aria-hidden="true" href="#part-2-wsl2-environment--cmake-build-system">#</a></h1>
+<h2 id="6-how-to-fix-a-forgotten-wsl2-sudo-password--can-c-tools-run-inside-docker">6. How to fix a forgotten WSL2 sudo password &amp; can C++ tools run inside Docker?<a hidden class="anchor" aria-hidden="true" href="#6-how-to-fix-a-forgotten-wsl2-sudo-password--can-c-tools-run-inside-docker">#</a></h2>
+<p><strong>Answer:</strong></p>
+<h3 id="reset-a-forgotten-wsl2-password">Reset a forgotten WSL2 password<a hidden class="anchor" aria-hidden="true" href="#reset-a-forgotten-wsl2-password">#</a></h3>
+<p>Open Windows PowerShell and execute:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>wsl -d Ubuntu -u root -- passwd aju_bytes
+</span></span></code></pre></div><p>This starts Ubuntu as the root user and allows you to reset the password for <code>aju_bytes</code>.</p>
+<h3 id="can-c-tools-run-inside-docker">Can C++ tools run inside Docker?<a hidden class="anchor" aria-hidden="true" href="#can-c-tools-run-inside-docker">#</a></h3>
+<p>Yes!</p>
+<p>Installing <code>g++</code>, <code>cmake</code>, and <code>cpp-httplib</code> inside a Dockerfile makes your build environment reproducible across:</p>
+<ul>
+<li>Different development machines.</li>
+<li>CI/CD pipelines.</li>
+<li>Production build environments.</li>
+</ul>
+<p>You can keep Git on your host WSL2 environment while using Docker as an isolated C++ build environment.</p>
+<h2 id="7-what-is-cmake-purpose-advantages-disadvantages--alternatives">7. What is CMake? Purpose, Advantages, Disadvantages &amp; Alternatives<a hidden class="anchor" aria-hidden="true" href="#7-what-is-cmake-purpose-advantages-disadvantages--alternatives">#</a></h2>
+<p><strong>Answer:</strong></p>
+<p>CMake is a <strong>meta-build system</strong>.</p>
+<p>Instead of manually writing platform-specific Makefiles or Visual Studio project files, you describe your project, targets, and dependencies inside <code>CMakeLists.txt</code>.</p>
+<p>CMake then generates native build files for your operating system and compiler.</p>
+<h3 id="how-cmake-works">How CMake works<a hidden class="anchor" aria-hidden="true" href="#how-cmake-works">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>       Source Code
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>     CMakeLists.txt
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>      CMake Configure
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>      Build Generator
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>      +-----+------+
+</span></span><span style="display:flex;"><span>      |            |
+</span></span><span style="display:flex;"><span>      v            v
+</span></span><span style="display:flex;"><span>    Makefile     Ninja
+</span></span><span style="display:flex;"><span>      |            |
+</span></span><span style="display:flex;"><span>      +------+-----+
+</span></span><span style="display:flex;"><span>             |
+</span></span><span style="display:flex;"><span>             v
+</span></span><span style="display:flex;"><span>       C++ Compiler
+</span></span><span style="display:flex;"><span>             |
+</span></span><span style="display:flex;"><span>             v
+</span></span><span style="display:flex;"><span>       Executable
+</span></span></code></pre></div><h3 id="advantages">Advantages<a hidden class="anchor" aria-hidden="true" href="#advantages">#</a></h3>
+<ol>
+<li>Cross-platform portability.</li>
+<li>Supports different compilers and operating systems.</li>
+<li>Clean out-of-source builds using a separate <code>build/</code> directory.</li>
+<li>Target-based dependency management.</li>
+<li>Supports dependency management through <code>FetchContent</code>.</li>
+<li>Widely adopted by C++ projects and IDEs.</li>
+</ol>
+<h3 id="disadvantages">Disadvantages<a hidden class="anchor" aria-hidden="true" href="#disadvantages">#</a></h3>
+<ol>
+<li>Verbose DSL syntax.</li>
+<li>Confusion between legacy and modern CMake commands.</li>
+<li>Host-dependent configuration can make builds less reproducible compared with hermetic build systems.</li>
+</ol>
+<h3 id="alternatives">Alternatives<a hidden class="anchor" aria-hidden="true" href="#alternatives">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bazel</td>
+<td>Large multi-language monorepos, hermetic builds, and remote caching.</td>
+</tr>
+<tr>
+<td>Meson</td>
+<td>Modern syntax and fast C/C++ builds.</td>
+</tr>
+<tr>
+<td>Ninja</td>
+<td>Fast, low-level build backend often used with CMake or Meson.</td>
+</tr>
+<tr>
+<td>GNU Make</td>
+<td>Traditional build automation tool.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important:</strong> Ninja is primarily a build backend, whereas CMake is a meta-build system. They are not direct equivalents.</p>
+<h2 id="8-important-cmake-commands-debugging-value--why--j1-vs--j2">8. Important CMake Commands, Debugging Value &amp; Why <code>-j1</code> vs. <code>-j2</code><a hidden class="anchor" aria-hidden="true" href="#8-important-cmake-commands-debugging-value--why--j1-vs--j2">#</a></h2>
+<p><strong>Answer:</strong></p>
+<h3 id="configure-the-project">Configure the project<a hidden class="anchor" aria-hidden="true" href="#configure-the-project">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cmake -S . -B build -DCMAKE_BUILD_TYPE<span style="color:#f92672">=</span>Release
+</span></span></code></pre></div><ul>
+<li><code>-S .</code> → Source directory.</li>
+<li><code>-B build</code> → Build directory.</li>
+<li><code>CMAKE_BUILD_TYPE=Release</code> → Optimized build configuration.</li>
+</ul>
+<p>For debugging:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cmake -S . -B build -DCMAKE_BUILD_TYPE<span style="color:#f92672">=</span>Debug
+</span></span></code></pre></div><p>Debug builds generally include debugging symbols and disable some optimizations.</p>
+<h3 id="build-the-project">Build the project<a hidden class="anchor" aria-hidden="true" href="#build-the-project">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cmake --build build -j2
+</span></span></code></pre></div><ul>
+<li><code>--build build</code> → Builds the configured project.</li>
+<li><code>-j2</code> → Runs two build jobs in parallel.</li>
+</ul>
+<h3 id="enable-verbose-output">Enable verbose output<a hidden class="anchor" aria-hidden="true" href="#enable-verbose-output">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cmake --build build --verbose
+</span></span></code></pre></div><p>This displays the underlying compiler commands and flags.</p>
+<h3 id="why-is-this-useful-for-debugging">Why is this useful for debugging?<a hidden class="anchor" aria-hidden="true" href="#why-is-this-useful-for-debugging">#</a></h3>
+<ul>
+<li>Control Debug vs. Release compiler settings.</li>
+<li>Inspect compiler flags.</li>
+<li>Enable warnings such as <code>-Wall</code>, <code>-Wextra</code>, and <code>-Wpedantic</code>.</li>
+<li>Preserve debugging symbols.</li>
+<li>Identify compilation errors more easily.</li>
+</ul>
+<h3 id="difference-between--j1-and--j2">Difference between <code>-j1</code> and <code>-j2</code><a hidden class="anchor" aria-hidden="true" href="#difference-between--j1-and--j2">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-j1</code></td>
+<td>Runs one build job at a time (serial execution).</td>
+</tr>
+<tr>
+<td><code>-j2</code></td>
+<td>Runs up to two build jobs in parallel.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When to use:</strong></p>
+<ul>
+<li><code>-j1</code>: Useful when RAM is limited or you want simpler sequential build output.</li>
+<li><code>-j2</code>: Provides better compilation speed while keeping resource usage relatively moderate.</li>
+</ul>
+<hr>
+<h1 id="part-3-c-networking--language-concepts">Part 3: C++ Networking &amp; Language Concepts<a hidden class="anchor" aria-hidden="true" href="#part-3-c-networking--language-concepts">#</a></h1>
+<h2 id="9-why-const-char-with-stdgetenv-instead-of-stdstring-and-what-does-char-mean">9. Why <code>const char*</code> with <code>std::getenv(...)</code> instead of <code>std::string</code>, and what does <code>char*</code> mean?<a hidden class="anchor" aria-hidden="true" href="#9-why-const-char-with-stdgetenv-instead-of-stdstring-and-what-does-char-mean">#</a></h2>
+<p><strong>Answer:</strong></p>
+<h3 id="what-is-char">What is <code>char*</code>?<a hidden class="anchor" aria-hidden="true" href="#what-is-char">#</a></h3>
+<p><code>char*</code> is a pointer that stores the memory address of a C-style character array.</p>
+<p>A C-style string is a sequence of characters terminated by a null character (<code>'\0'</code>).</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">char</span> name[] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Ajmal&#34;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">char</span><span style="color:#f92672">*</span> ptr <span style="color:#f92672">=</span> name;
+</span></span></code></pre></div><p>Here, <code>ptr</code> stores the address of the first character in <code>name</code>.</p>
+<h3 id="what-is-const-char">What is <code>const char*</code>?<a hidden class="anchor" aria-hidden="true" href="#what-is-const-char">#</a></h3>
+<p><code>const char*</code> means a pointer to characters that should not be modified through that pointer.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">char</span><span style="color:#f92672">*</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Ajmal&#34;</span>;
+</span></span></code></pre></div><p>You can read the characters, but you cannot modify them through <code>name</code>.</p>
+<h3 id="why-use-stdgetenv">Why use <code>std::getenv()</code>?<a hidden class="anchor" aria-hidden="true" href="#why-use-stdgetenv">#</a></h3>
+<p><code>std::getenv()</code> retrieves an environment variable.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;cstdlib&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;iostream&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;string&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">char</span><span style="color:#f92672">*</span> port_env <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>getenv(<span style="color:#e6db74">&#34;APP_PORT&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>string port <span style="color:#f92672">=</span> port_env <span style="color:#f92672">?</span> port_env : <span style="color:#e6db74">&#34;8080&#34;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;Port: &#34;</span> <span style="color:#f92672">&lt;&lt;</span> port <span style="color:#f92672">&lt;&lt;</span> std<span style="color:#f92672">::</span>endl;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><strong>Important:</strong> <code>std::getenv()</code> returns <code>nullptr</code> if the environment variable does not exist.</p>
+<p>Passing <code>nullptr</code> directly into a <code>std::string</code> constructor is invalid and can cause undefined behavior.</p>
+<p>Therefore, check for <code>nullptr</code> before constructing the string.</p>
+<h2 id="10-how-to-pass-app_server_name-via-dockerfile-env-and-docker-run--e">10. How to pass <code>APP_SERVER_NAME</code> via Dockerfile ENV and <code>docker run -e</code><a hidden class="anchor" aria-hidden="true" href="#10-how-to-pass-app_server_name-via-dockerfile-env-and-docker-run--e">#</a></h2>
+<p><strong>Answer:</strong></p>
+<h3 id="dockerfile">Dockerfile<a hidden class="anchor" aria-hidden="true" href="#dockerfile">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-dockerfile" data-lang="dockerfile"><span style="display:flex;"><span><span style="color:#66d9ef">ENV</span> APP_SERVER_NAME<span style="color:#f92672">=</span>app-server<span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><p>This sets the default environment variable inside the image.</p>
+<h3 id="runtime-override">Runtime override<a hidden class="anchor" aria-hidden="true" href="#runtime-override">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -e APP_SERVER_NAME<span style="color:#f92672">=</span>app-server-1 devops-cpp-app:1.0
+</span></span></code></pre></div><p>The runtime value overrides the default Dockerfile value.</p>
+<h3 id="why-is-this-useful">Why is this useful?<a hidden class="anchor" aria-hidden="true" href="#why-is-this-useful">#</a></h3>
+<p>You can run multiple containers using the same image but give each container a different identity.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --name app-server-1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -e APP_SERVER_NAME<span style="color:#f92672">=</span>app-server-1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -p 8081:8080 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  devops-cpp-app:1.0
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --name app-server-2 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -e APP_SERVER_NAME<span style="color:#f92672">=</span>app-server-2 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -p 8082:8080 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  devops-cpp-app:1.0
+</span></span></code></pre></div><p>Both containers use the same image but have different environment variables and host ports.</p>
+<h2 id="11-what-does-stdstoi-mean-and-why-is-it-important">11. What does <code>std::stoi</code> mean and why is it important?<a hidden class="anchor" aria-hidden="true" href="#11-what-does-stdstoi-mean-and-why-is-it-important">#</a></h2>
+<p><strong>Answer:</strong></p>
+<p><code>std::stoi</code> means <strong>String to Integer</strong>.</p>
+<p>It converts numeric text into an integer.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;iostream&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;string&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>string port_str <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;8080&#34;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> port <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>stoi(port_str);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> port <span style="color:#f92672">&lt;&lt;</span> std<span style="color:#f92672">::</span>endl;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Output:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>8080
+</span></span></code></pre></div><h3 id="why-is-it-important">Why is it important?<a hidden class="anchor" aria-hidden="true" href="#why-is-it-important">#</a></h3>
+<p>Environment variables are retrieved as strings.</p>
+<p>However, networking operations often require numeric values, such as:</p>
+<ul>
+<li>Server ports.</li>
+<li>Connection timeouts.</li>
+<li>Retry counts.</li>
+<li>Configuration limits.</li>
+</ul>
+<h3 id="error-handling">Error handling<a hidden class="anchor" aria-hidden="true" href="#error-handling">#</a></h3>
+<p><code>std::stoi()</code> can throw exceptions:</p>
+<ul>
+<li><code>std::invalid_argument</code> → Input does not contain a valid integer.</li>
+<li><code>std::out_of_range</code> → Converted value is outside the range of <code>int</code>.</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">try</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> port <span style="color:#f92672">=</span> std<span style="color:#f92672">::</span>stoi(port_str);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">catch</span> (<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>invalid_argument<span style="color:#f92672">&amp;</span> e) {
+</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cerr <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;Invalid port value</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">catch</span> (<span style="color:#66d9ef">const</span> std<span style="color:#f92672">::</span>out_of_range<span style="color:#f92672">&amp;</span> e) {
+</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cerr <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;Port value out of range</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>For external configuration, always validate the resulting port range as well.</p>
+<h2 id="12-what-does-stdcerr-mean">12. What does <code>std::cerr</code> mean?<a hidden class="anchor" aria-hidden="true" href="#12-what-does-stdcerr-mean">#</a></h2>
+<p><strong>Answer:</strong></p>
+<p><code>std::cerr</code> means <strong>Character Error</strong>.</p>
+<p>It is an output stream used for error messages and diagnostic information.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;iostream&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;Application started</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    std<span style="color:#f92672">::</span>cerr <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;Error: Invalid configuration</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="difference-between-stdcout-and-stdcerr">Difference between <code>std::cout</code> and <code>std::cerr</code><a hidden class="anchor" aria-hidden="true" href="#difference-between-stdcout-and-stdcerr">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th><code>std::cout</code></th>
+<th><code>std::cerr</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Normal output</td>
+<td>Error messages</td>
+</tr>
+<tr>
+<td>Stream</td>
+<td>stdout</td>
+<td>stderr</td>
+</tr>
+<tr>
+<td>Buffering</td>
+<td>Usually buffered</td>
+<td>Unbuffered by default</td>
+</tr>
+<tr>
+<td>Use case</td>
+<td>Application output</td>
+<td>Diagnostics and errors</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why is this useful?</strong></p>
+<p>Separating normal application output from error messages makes logging and troubleshooting easier.</p>
+<p>For example, you can redirect them separately:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./devops_app &gt; output.log 2&gt; error.log
+</span></span></code></pre></div><h2 id="13-why-bind-the-server-to-0000-instead-of-127001">13. Why bind the server to <code>0.0.0.0</code> instead of <code>127.0.0.1</code>?<a hidden class="anchor" aria-hidden="true" href="#13-why-bind-the-server-to-0000-instead-of-127001">#</a></h2>
+<p><strong>Answer:</strong></p>
+<p>This is an important networking concept when running applications inside Docker.</p>
+<h3 id="127001--localhost"><code>127.0.0.1</code> — Localhost<a hidden class="anchor" aria-hidden="true" href="#127001--localhost">#</a></h3>
+<ul>
+<li>Refers to the loopback interface.</li>
+<li>Accepts connections only from within the same network namespace.</li>
+<li>Other containers and the Docker host cannot directly reach a service listening only on this address through normal port publishing.</li>
+</ul>
+<h3 id="0000--all-ipv4-interfaces"><code>0.0.0.0</code> — All IPv4 interfaces<a hidden class="anchor" aria-hidden="true" href="#0000--all-ipv4-interfaces">#</a></h3>
+<ul>
+<li>Tells the application to listen on all available IPv4 network interfaces.</li>
+<li>Allows Docker port publishing and reverse proxies such as Nginx to reach the application.</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>server.listen(<span style="color:#e6db74">&#34;0.0.0.0&#34;</span>, <span style="color:#ae81ff">8080</span>);
+</span></span></code></pre></div><p>Docker command:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -p 8081:8080 devops-cpp-app:1.0
+</span></span></code></pre></div><h3 id="how-the-connection-works">How the connection works<a hidden class="anchor" aria-hidden="true" href="#how-the-connection-works">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>      Browser
+</span></span><span style="display:flex;"><span>         |
+</span></span><span style="display:flex;"><span>         v
+</span></span><span style="display:flex;"><span>  localhost:8081
+</span></span><span style="display:flex;"><span>         |
+</span></span><span style="display:flex;"><span>         v
+</span></span><span style="display:flex;"><span>   Docker Port Mapping
+</span></span><span style="display:flex;"><span>         |
+</span></span><span style="display:flex;"><span>         v
+</span></span><span style="display:flex;"><span>  Container Port 8080
+</span></span><span style="display:flex;"><span>         |
+</span></span><span style="display:flex;"><span>         v
+</span></span><span style="display:flex;"><span>  Application Listening
+</span></span><span style="display:flex;"><span>       on 0.0.0.0
+</span></span></code></pre></div><p><strong>Remember:</strong></p>
+<p><code>127.0.0.1</code> means localhost inside the container, while <code>0.0.0.0</code> allows the application to accept connections through its container network interfaces.</p>
+<hr>
+<h1 id="part-4-docker-architecture-multi-stage-builds--commands">Part 4: Docker Architecture, Multi-Stage Builds &amp; Commands<a hidden class="anchor" aria-hidden="true" href="#part-4-docker-architecture-multi-stage-builds--commands">#</a></h1>
+<h2 id="14-dockerfile-from-debianbookworm-slim-multi-stage-builds--user-1000110001">14. Dockerfile, <code>FROM debian:bookworm-slim</code>, Multi-Stage Builds &amp; <code>USER 10001:10001</code><a hidden class="anchor" aria-hidden="true" href="#14-dockerfile-from-debianbookworm-slim-multi-stage-builds--user-1000110001">#</a></h2>
+<p><strong>Answer:</strong></p>
+<h3 id="what-is-a-dockerfile">What is a Dockerfile?<a hidden class="anchor" aria-hidden="true" href="#what-is-a-dockerfile">#</a></h3>
+<p>A Dockerfile is a text file containing instructions for building a Docker image.</p>
+<p>It defines:</p>
+<ul>
+<li>Base image.</li>
+<li>Required packages.</li>
+<li>Application source code.</li>
+<li>Build instructions.</li>
+<li>Environment variables.</li>
+<li>Default startup command.</li>
+<li>Runtime user.</li>
+</ul>
+<h3 id="what-is-from-debianbookworm-slim">What is <code>FROM debian:bookworm-slim</code>?<a hidden class="anchor" aria-hidden="true" href="#what-is-from-debianbookworm-slim">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-dockerfile" data-lang="dockerfile"><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span><span style="color:#e6db74"> debian:bookworm-slim</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><p>It uses Debian 12 (Bookworm) Slim as the base image.</p>
+<p>The Slim variant excludes many unnecessary packages and files, helping reduce image size.</p>
+<p>Benefits:</p>
+<ul>
+<li>Smaller image.</li>
+<li>Reduced attack surface.</li>
+<li>Fewer unnecessary dependencies.</li>
+</ul>
+<h3 id="what-are-multi-stage-builds">What are Multi-Stage Builds?<a hidden class="anchor" aria-hidden="true" href="#what-are-multi-stage-builds">#</a></h3>
+<p>Multi-stage builds allow us to use multiple stages in one Dockerfile.</p>
+<p>For example:</p>
+<p><strong>Stage 1: Builder</strong></p>
+<ul>
+<li>Install <code>build-essential</code>.</li>
+<li>Install CMake.</li>
+<li>Install Git.</li>
+<li>Compile the C++ application.</li>
+<li>Generate the executable.</li>
+</ul>
+<p><strong>Stage 2: Runtime</strong></p>
+<ul>
+<li>Start with a minimal Debian image.</li>
+<li>Copy only the compiled executable.</li>
+<li>Run the application without carrying the build tools into the final image.</li>
+</ul>
+<h3 id="multi-stage-build-architecture">Multi-Stage Build Architecture<a hidden class="anchor" aria-hidden="true" href="#multi-stage-build-architecture">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>       Dockerfile
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>    +------------------+
+</span></span><span style="display:flex;"><span>    | Builder Stage    |
+</span></span><span style="display:flex;"><span>    |                  |
+</span></span><span style="display:flex;"><span>    | CMake            |
+</span></span><span style="display:flex;"><span>    | g++              |
+</span></span><span style="display:flex;"><span>    | Git              |
+</span></span><span style="display:flex;"><span>    | Source Code      |
+</span></span><span style="display:flex;"><span>    +------------------+
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>      Compile C++
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>      devops_app
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>    +------------------+
+</span></span><span style="display:flex;"><span>    | Runtime Stage    |
+</span></span><span style="display:flex;"><span>    |                  |
+</span></span><span style="display:flex;"><span>    | Debian Slim      |
+</span></span><span style="display:flex;"><span>    | Application      |
+</span></span><span style="display:flex;"><span>    | Runtime Libraries|
+</span></span><span style="display:flex;"><span>    +------------------+
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>       Final Image
+</span></span></code></pre></div><p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-dockerfile" data-lang="dockerfile"><span style="display:flex;"><span><span style="color:#75715e"># Stage 1: Builder</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">FROM</span><span style="color:#e6db74"> debian:bookworm AS builder</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">RUN</span> apt-get update <span style="color:#f92672">&amp;&amp;</span> apt-get install -y <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    build-essential <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    cmake <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    git <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    <span style="color:#f92672">&amp;&amp;</span> rm -rf /var/lib/apt/lists/*<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">WORKDIR</span><span style="color:#e6db74"> /app</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">COPY</span> . .<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">RUN</span> cmake -S . -B build -DCMAKE_BUILD_TYPE<span style="color:#f92672">=</span>Release<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">RUN</span> cmake --build build -j2<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#75715e"># Stage 2: Runtime</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">FROM</span><span style="color:#e6db74"> debian:bookworm-slim</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">WORKDIR</span><span style="color:#e6db74"> /app</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">COPY</span> --from<span style="color:#f92672">=</span>builder /app/build/devops_app /app/devops_app<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">USER</span><span style="color:#e6db74"> 10001:10001</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">EXPOSE</span><span style="color:#e6db74"> 8080</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010"></span><span style="color:#66d9ef">CMD</span> [<span style="color:#e6db74">&#34;/app/devops_app&#34;</span>]<span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><h3 id="what-does-user-1000110001-mean">What does <code>USER 10001:10001</code> mean?<a hidden class="anchor" aria-hidden="true" href="#what-does-user-1000110001-mean">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-dockerfile" data-lang="dockerfile"><span style="display:flex;"><span><span style="color:#66d9ef">USER</span><span style="color:#e6db74"> 10001:10001</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><p>It instructs Docker to run the application as:</p>
+<ul>
+<li>UID <code>10001</code> → User ID.</li>
+<li>GID <code>10001</code> → Group ID.</li>
+</ul>
+<p>By default, many containers run as root (UID 0).</p>
+<p>Running as a non-root user improves security by limiting the privileges available to the application.</p>
+<p><strong>Important:</strong> Ensure the application has permission to access its required files and directories.</p>
+<h2 id="15-breakdown-of-docker-run-flags--essential-docker-commands">15. Breakdown of <code>docker run</code> Flags &amp; Essential Docker Commands<a hidden class="anchor" aria-hidden="true" href="#15-breakdown-of-docker-run-flags--essential-docker-commands">#</a></h2>
+<p><strong>Answer:</strong></p>
+<p>Consider this command:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --name app-server-1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -e APP_SERVER_NAME<span style="color:#f92672">=</span>app-server-1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -p 8081:8080 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  devops-cpp-app:1.0
+</span></span></code></pre></div><h3 id="breakdown-of-docker-flags">Breakdown of Docker Flags<a hidden class="anchor" aria-hidden="true" href="#breakdown-of-docker-flags">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Flag / Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker run</code></td>
+<td>Creates and starts a container.</td>
+</tr>
+<tr>
+<td><code>-d</code></td>
+<td>Runs the container in detached mode (background).</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>Assigns a readable container name.</td>
+</tr>
+<tr>
+<td><code>-e</code></td>
+<td>Injects an environment variable.</td>
+</tr>
+<tr>
+<td><code>-p 8081:8080</code></td>
+<td>Maps host port 8081 to container port 8080.</td>
+</tr>
+<tr>
+<td><code>devops-cpp-app:1.0</code></td>
+<td>Specifies the image name and tag.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="understanding-port-mapping">Understanding Port Mapping<a hidden class="anchor" aria-hidden="true" href="#understanding-port-mapping">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>      HOST MACHINE
+</span></span><span style="display:flex;"><span>      Port 8081
+</span></span><span style="display:flex;"><span>          |
+</span></span><span style="display:flex;"><span>          v
+</span></span><span style="display:flex;"><span>    +-------------+
+</span></span><span style="display:flex;"><span>    |    Docker   |
+</span></span><span style="display:flex;"><span>    | Port Mapping|
+</span></span><span style="display:flex;"><span>    +-------------+
+</span></span><span style="display:flex;"><span>          |
+</span></span><span style="display:flex;"><span>          v
+</span></span><span style="display:flex;"><span>      CONTAINER
+</span></span><span style="display:flex;"><span>      Port 8080
+</span></span><span style="display:flex;"><span>          |
+</span></span><span style="display:flex;"><span>          v
+</span></span><span style="display:flex;"><span>     C++ Application
+</span></span></code></pre></div><p>When you access:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>http://localhost:8081
+</span></span></code></pre></div><p>Docker forwards the connection to port <code>8080</code> inside the container.</p>
+<h3 id="how-docker-works-internally">How Docker Works Internally<a hidden class="anchor" aria-hidden="true" href="#how-docker-works-internally">#</a></h3>
+<p>Docker uses several Linux kernel features:</p>
+<p><strong>1. Namespaces — Isolation</strong></p>
+<p>Namespaces isolate container resources, including:</p>
+<ul>
+<li>Process IDs.</li>
+<li>Network interfaces.</li>
+<li>Mount points.</li>
+<li>Hostnames.</li>
+<li>Inter-process communication.</li>
+</ul>
+<p><strong>2. cgroups — Resource Management</strong></p>
+<p>Control Groups manage and limit container resource consumption, including:</p>
+<ul>
+<li>CPU.</li>
+<li>Memory.</li>
+<li>I/O.</li>
+</ul>
+<p><strong>3. Layered Image Filesystem</strong></p>
+<p>Docker images are built from multiple filesystem layers.</p>
+<p>Each Dockerfile instruction that creates filesystem changes can contribute a layer to the resulting image.</p>
+<p>Layers are reused and cached where possible, reducing unnecessary downloads and rebuilds.</p>
+<p><strong>4. Containers</strong></p>
+<p>A container is a running instance of an image with its own writable container layer and isolated runtime environment.</p>
+<p>Containers share the host Linux kernel instead of booting separate guest operating systems.</p>
+<h3 id="essential-docker-commands">Essential Docker Commands<a hidden class="anchor" aria-hidden="true" href="#essential-docker-commands">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker ps</code></td>
+<td>List running containers.</td>
+</tr>
+<tr>
+<td><code>docker ps -a</code></td>
+<td>List all containers, including stopped ones.</td>
+</tr>
+<tr>
+<td><code>docker images</code></td>
+<td>List downloaded/built images.</td>
+</tr>
+<tr>
+<td><code>docker pull nginx</code></td>
+<td>Download an image from a registry.</td>
+</tr>
+<tr>
+<td><code>docker build -t app:1.0 .</code></td>
+<td>Build an image from a Dockerfile.</td>
+</tr>
+<tr>
+<td><code>docker run</code></td>
+<td>Create and start a container.</td>
+</tr>
+<tr>
+<td><code>docker logs -f &lt;name&gt;</code></td>
+<td>Follow container logs.</td>
+</tr>
+<tr>
+<td><code>docker exec -it &lt;name&gt; sh</code></td>
+<td>Open an interactive shell inside a container.</td>
+</tr>
+<tr>
+<td><code>docker inspect &lt;name&gt;</code></td>
+<td>Display detailed container information.</td>
+</tr>
+<tr>
+<td><code>docker stop &lt;name&gt;</code></td>
+<td>Stop a running container.</td>
+</tr>
+<tr>
+<td><code>docker start &lt;name&gt;</code></td>
+<td>Start an existing stopped container.</td>
+</tr>
+<tr>
+<td><code>docker rm &lt;name&gt;</code></td>
+<td>Remove a stopped container.</td>
+</tr>
+<tr>
+<td><code>docker rmi &lt;image&gt;</code></td>
+<td>Remove an image.</td>
+</tr>
+<tr>
+<td><code>docker network create &lt;name&gt;</code></td>
+<td>Create a Docker network.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="important-docker-concepts-to-remember">Important Docker Concepts to Remember<a hidden class="anchor" aria-hidden="true" href="#important-docker-concepts-to-remember">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image</td>
+<td>Read-only template used to create containers.</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>Running or stopped instance of an image.</td>
+</tr>
+<tr>
+<td>Registry</td>
+<td>Stores and distributes Docker images (e.g., Docker Hub).</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Enables communication between containers and external systems.</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>Provides persistent storage that survives container removal.</td>
+</tr>
+<tr>
+<td>Dockerfile</td>
+<td>Instructions used to build an image.</td>
+</tr>
+<tr>
+<td>Docker Engine</td>
+<td>Builds and manages images, containers, networks, and volumes.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Image vs. Container:</strong></p>
+<p>An image is like a blueprint, whereas a container is an instance created from that blueprint.</p>
+<p>For example, one image can be used to create multiple containers with different names, ports, and environment variables.</p>
+<hr>
+<h1 id="key-takeaways">Key Takeaways<a hidden class="anchor" aria-hidden="true" href="#key-takeaways">#</a></h1>
+<p>Today&rsquo;s learning covered four major areas:</p>
+<ol>
+<li><strong>Git &amp; GitHub:</strong> Branch management, PAT authentication, repository permissions, Pull Requests, GitHub Actions, and Gists.</li>
+<li><strong>WSL2 &amp; CMake:</strong> Linux development environment, CMake configuration, build systems, and compiler debugging.</li>
+<li><strong>C++ Networking:</strong> Environment variables, pointers, string conversion, error handling, and server binding.</li>
+<li><strong>Docker:</strong> Dockerfiles, multi-stage builds, non-root containers, port mapping, namespaces, cgroups, and essential commands.</li>
+</ol>
+<p><strong>Next learning focus:</strong> Docker Images vs. Containers in depth, Docker Networks, Docker Volumes, and how multiple C++ application containers communicate through Nginx.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/git/">git</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/github/">github</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/wsl2/">wsl2</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/cmake/">cmake</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/cpp/">cpp</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/docker/">docker</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/devops/">devops</a></li>
+    </ul>
+
+<div class="share-buttons">
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 06/12 on x"
+        href="https://x.com/intent/tweet/?text=Learnings%20of%20the%20Day%2006%2f12&amp;url=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day01_061226%2f&amp;hashtags=git%2cgithub%2cwsl2%2ccmake%2ccpp%2cdocker%2cdevops">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M512 62.554 L 512 449.446 C 512 483.97 483.97 512 449.446 512 L 62.554 512 C 28.03 512 0 483.97 0 449.446 L 0 62.554 C 0 28.03 28.029 0 62.554 0 L 449.446 0 C 483.971 0 512 28.03 512 62.554 Z M 269.951 190.75 L 182.567 75.216 L 56 75.216 L 207.216 272.95 L 63.9 436.783 L 125.266 436.783 L 235.9 310.383 L 332.567 436.783 L 456 436.783 L 298.367 228.367 L 432.367 75.216 L 371.033 75.216 Z M 127.633 110 L 164.101 110 L 383.481 400.065 L 349.5 400.065 Z"/>
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 06/12 on linkedin"
+        href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day01_061226%2f&amp;title=Learnings%20of%20the%20Day%2006%2f12&amp;summary=Learnings%20of%20the%20Day%2006%2f12&amp;source=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day01_061226%2f">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 06/12 on reddit"
+        href="https://reddit.com/submit?url=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day01_061226%2f&title=Learnings%20of%20the%20Day%2006%2f12">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-3.446,265.638c0,-22.964 -18.616,-41.58 -41.58,-41.58c-11.211,0 -21.361,4.457 -28.841,11.666c-28.424,-20.508 -67.586,-33.757 -111.204,-35.278l18.941,-89.121l61.884,13.157c0.756,15.734 13.642,28.29 29.56,28.29c16.407,0 29.706,-13.299 29.706,-29.701c0,-16.403 -13.299,-29.702 -29.706,-29.702c-11.666,0 -21.657,6.792 -26.515,16.578l-69.105,-14.69c-1.922,-0.418 -3.939,-0.042 -5.585,1.036c-1.658,1.073 -2.811,2.761 -3.224,4.686l-21.152,99.438c-44.258,1.228 -84.046,14.494 -112.837,35.232c-7.468,-7.164 -17.589,-11.591 -28.757,-11.591c-22.965,0 -41.585,18.616 -41.585,41.58c0,16.896 10.095,31.41 24.568,37.918c-0.639,4.135 -0.99,8.328 -0.99,12.576c0,63.977 74.469,115.836 166.33,115.836c91.861,0 166.334,-51.859 166.334,-115.836c0,-4.218 -0.347,-8.387 -0.977,-12.493c14.564,-6.47 24.735,-21.034 24.735,-38.001Zm-119.474,108.193c-20.27,20.241 -59.115,21.816 -70.534,21.816c-11.428,0 -50.277,-1.575 -70.522,-21.82c-3.007,-3.008 -3.007,-7.882 0,-10.889c3.003,-2.999 7.882,-3.003 10.885,0c12.777,12.781 40.11,17.317 59.637,17.317c19.522,0 46.86,-4.536 59.657,-17.321c3.016,-2.999 7.886,-2.995 10.885,0.008c3.008,3.011 3.003,7.882 -0.008,10.889Zm-5.23,-48.781c-16.373,0 -29.701,-13.324 -29.701,-29.698c0,-16.381 13.328,-29.714 29.701,-29.714c16.378,0 29.706,13.333 29.706,29.714c0,16.374 -13.328,29.698 -29.706,29.698Zm-160.386,-29.702c0,-16.381 13.328,-29.71 29.714,-29.71c16.369,0 29.689,13.329 29.689,29.71c0,16.373 -13.32,29.693 -29.689,29.693c-16.386,0 -29.714,-13.32 -29.714,-29.693Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 06/12 on facebook"
+        href="https://facebook.com/sharer/sharer.php?u=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day01_061226%2f">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-106.468,0l0,-192.915l66.6,0l12.672,-82.621l-79.272,0l0,-53.617c0,-22.603 11.073,-44.636 46.58,-44.636l36.042,0l0,-70.34c0,0 -32.71,-5.582 -63.982,-5.582c-65.288,0 -107.96,39.569 -107.96,111.204l0,62.971l-72.573,0l0,82.621l72.573,0l0,192.915l-191.104,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 06/12 on whatsapp"
+        href="https://api.whatsapp.com/send?text=Learnings%20of%20the%20Day%2006%2f12%20-%20https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day01_061226%2f">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-58.673,127.703c-33.842,-33.881 -78.847,-52.548 -126.798,-52.568c-98.799,0 -179.21,80.405 -179.249,179.234c-0.013,31.593 8.241,62.428 23.927,89.612l-25.429,92.884l95.021,-24.925c26.181,14.28 55.659,21.807 85.658,21.816l0.074,0c98.789,0 179.206,-80.413 179.247,-179.243c0.018,-47.895 -18.61,-92.93 -52.451,-126.81Zm-126.797,275.782l-0.06,0c-26.734,-0.01 -52.954,-7.193 -75.828,-20.767l-5.441,-3.229l-56.386,14.792l15.05,-54.977l-3.542,-5.637c-14.913,-23.72 -22.791,-51.136 -22.779,-79.287c0.033,-82.142 66.867,-148.971 149.046,-148.971c39.793,0.014 77.199,15.531 105.329,43.692c28.128,28.16 43.609,65.592 43.594,105.4c-0.034,82.149 -66.866,148.983 -148.983,148.984Zm81.721,-111.581c-4.479,-2.242 -26.499,-13.075 -30.604,-14.571c-4.105,-1.495 -7.091,-2.241 -10.077,2.241c-2.986,4.483 -11.569,14.572 -14.182,17.562c-2.612,2.988 -5.225,3.364 -9.703,1.12c-4.479,-2.241 -18.91,-6.97 -36.017,-22.23c-13.314,-11.876 -22.304,-26.542 -24.916,-31.026c-2.612,-4.484 -0.279,-6.908 1.963,-9.14c2.016,-2.007 4.48,-5.232 6.719,-7.847c2.24,-2.615 2.986,-4.484 4.479,-7.472c1.493,-2.99 0.747,-5.604 -0.374,-7.846c-1.119,-2.241 -10.077,-24.288 -13.809,-33.256c-3.635,-8.733 -7.327,-7.55 -10.077,-7.688c-2.609,-0.13 -5.598,-0.158 -8.583,-0.158c-2.986,0 -7.839,1.121 -11.944,5.604c-4.105,4.484 -15.675,15.32 -15.675,37.364c0,22.046 16.048,43.342 18.287,46.332c2.24,2.99 31.582,48.227 76.511,67.627c10.685,4.615 19.028,7.371 25.533,9.434c10.728,3.41 20.492,2.929 28.209,1.775c8.605,-1.285 26.499,-10.833 30.231,-21.295c3.732,-10.464 3.732,-19.431 2.612,-21.298c-1.119,-1.869 -4.105,-2.99 -8.583,-5.232Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 06/12 on telegram"
+        href="https://telegram.me/share/url?text=Learnings%20of%20the%20Day%2006%2f12&amp;url=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day01_061226%2f">
+        <svg version="1.1" xml:space="preserve" viewBox="2 2 28 28" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M26.49,29.86H5.5a3.37,3.37,0,0,1-2.47-1,3.35,3.35,0,0,1-1-2.47V5.48A3.36,3.36,0,0,1,3,3,3.37,3.37,0,0,1,5.5,2h21A3.38,3.38,0,0,1,29,3a3.36,3.36,0,0,1,1,2.46V26.37a3.35,3.35,0,0,1-1,2.47A3.38,3.38,0,0,1,26.49,29.86Zm-5.38-6.71a.79.79,0,0,0,.85-.66L24.73,9.24a.55.55,0,0,0-.18-.46.62.62,0,0,0-.41-.17q-.08,0-16.53,6.11a.59.59,0,0,0-.41.59.57.57,0,0,0,.43.52l4,1.24,1.61,4.83a.62.62,0,0,0,.63.43.56.56,0,0,0,.4-.17L16.54,20l4.09,3A.9.9,0,0,0,21.11,23.15ZM13.8,20.71l-1.21-4q8.72-5.55,8.78-5.55c.15,0,.23,0,.23.16a.18.18,0,0,1,0,.06s-2.51,2.3-7.52,6.8Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 06/12 on ycombinator"
+        href="https://news.ycombinator.com/submitlink?t=Learnings%20of%20the%20Day%2006%2f12&u=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day01_061226%2f">
+        <svg version="1.1" xml:space="preserve" width="30px" height="30px" viewBox="0 0 512 512" fill="currentColor"
+            xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
+            <path
+                d="M449.446 0C483.971 0 512 28.03 512 62.554L512 449.446C512 483.97 483.97 512 449.446 512L62.554 512C28.03 512 0 483.97 0 449.446L0 62.554C0 28.03 28.029 0 62.554 0L449.446 0ZM183.8767 87.9921H121.8427L230.6673 292.4508V424.0079H281.3328V292.4508L390.1575 87.9921H328.1233L256 238.2489z" />
+        </svg>
+    </a>
+</div>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+    <span>&copy; 2026 <a href="https://Cyber-Aju.github.io/Blog/">Loner Bytes</a></span>
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

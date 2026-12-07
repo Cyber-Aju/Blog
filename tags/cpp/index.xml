@@ -6,7 +6,20 @@
     <description>Recent content in cpp on Loner Bytes</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 02 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://Cyber-Aju.github.io/Blog/tags/cpp/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://Cyber-Aju.github.io/Blog/tags/cpp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Learnings of the Day 06/12</title>
+      <link>https://Cyber-Aju.github.io/Blog/posts/devops_day01_061226/</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://Cyber-Aju.github.io/Blog/posts/devops_day01_061226/</guid>
+      <description>Part 1: Git &amp;amp; GitHub Fundamentals 1. What does -M mean in git branch -M? Answer:
+-M is shorthand for --move --force.
+It renames the current branch (for example, master → main) and overwrites any existing branch with that target name without stopping for confirmation.
+Remember to push the new branch to update the remote repository:
+git push -u origin main 2. Why did git push fail with Password authentication is not supported and then 403 Permission denied?</description>
+    </item>
+    
     <item>
       <title>Day 02/01</title>
       <link>https://Cyber-Aju.github.io/Blog/posts/learning-of-the-day-020124/</link>
