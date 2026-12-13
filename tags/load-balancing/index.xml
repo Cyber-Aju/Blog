@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>load-balancing on Loner Bytes</title>
+    <link>https://Cyber-Aju.github.io/Blog/tags/load-balancing/</link>
+    <description>Recent content in load-balancing on Loner Bytes</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://Cyber-Aju.github.io/Blog/tags/load-balancing/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Learnings of the Day 13/12</title>
+      <link>https://Cyber-Aju.github.io/Blog/posts/devops_day02_131226/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://Cyber-Aju.github.io/Blog/posts/devops_day02_131226/</guid>
+      <description>Part 1: Nginx vs Apache Web Servers 1. Core Differences Between Nginx and Apache Nginx and Apache are two popular open-source web servers used to serve web content, handle HTTP requests, and act as reverse proxies.
+Nginx vs Apache Feature Nginx Apache Architecture Asynchronous and event-driven, handling thousands of connections with relatively few worker processes. Process- or thread-based architecture using Multi-Processing Modules (MPMs). Static Content Highly efficient at serving static assets such as images, CSS, and JavaScript.</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Learnings of the Day 13/12 | Loner Bytes</title>
+<meta name="keywords" content="nginx, apache, reverse-proxy, load-balancing, osi-model, docker, docker-networking, devops">
+<meta name="description" content="Part 1: Nginx vs Apache Web Servers 1. Core Differences Between Nginx and Apache Nginx and Apache are two popular open-source web servers used to serve web content, handle HTTP requests, and act as reverse proxies.
+Nginx vs Apache Feature Nginx Apache Architecture Asynchronous and event-driven, handling thousands of connections with relatively few worker processes. Process- or thread-based architecture using Multi-Processing Modules (MPMs). Static Content Highly efficient at serving static assets such as images, CSS, and JavaScript.">
+<meta name="author" content="Ajmal Akram">
+<link rel="canonical" href="https://Cyber-Aju.github.io/Blog/posts/devops_day02_131226/">
+<link crossorigin="anonymous" href="/Blog/assets/css/stylesheet.5cfc680b1eeaeef9efbced92d46c2a9e876b72ee14fba85846afc4cff9e6e6f8.css" integrity="sha256-XPxoCx7q7vnvvO2S1Gwqnodrcu4U&#43;6hYRq/Ez/nm5vg=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/Blog/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+    onload="hljs.initHighlightingOnLoad();"></script>
+<link rel="icon" href="https://Cyber-Aju.github.io/Blog/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://Cyber-Aju.github.io/Blog/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://Cyber-Aju.github.io/Blog/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://Cyber-Aju.github.io/Blog/apple-touch-icon.png">
+<link rel="mask-icon" href="https://Cyber-Aju.github.io/Blog/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript><meta property="og:title" content="Learnings of the Day 13/12" />
+<meta property="og:description" content="Part 1: Nginx vs Apache Web Servers 1. Core Differences Between Nginx and Apache Nginx and Apache are two popular open-source web servers used to serve web content, handle HTTP requests, and act as reverse proxies.
+Nginx vs Apache Feature Nginx Apache Architecture Asynchronous and event-driven, handling thousands of connections with relatively few worker processes. Process- or thread-based architecture using Multi-Processing Modules (MPMs). Static Content Highly efficient at serving static assets such as images, CSS, and JavaScript." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://Cyber-Aju.github.io/Blog/posts/devops_day02_131226/" /><meta property="article:section" content="posts" />
+<meta property="article:published_time" content="2026-12-13T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-13T00:00:00+00:00" />
+
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Learnings of the Day 13/12"/>
+<meta name="twitter:description" content="Part 1: Nginx vs Apache Web Servers 1. Core Differences Between Nginx and Apache Nginx and Apache are two popular open-source web servers used to serve web content, handle HTTP requests, and act as reverse proxies.
+Nginx vs Apache Feature Nginx Apache Architecture Asynchronous and event-driven, handling thousands of connections with relatively few worker processes. Process- or thread-based architecture using Multi-Processing Modules (MPMs). Static Content Highly efficient at serving static assets such as images, CSS, and JavaScript."/>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://Cyber-Aju.github.io/Blog/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Learnings of the Day 13/12",
+      "item": "https://Cyber-Aju.github.io/Blog/posts/devops_day02_131226/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Learnings of the Day 13/12",
+  "name": "Learnings of the Day 13\/12",
+  "description": "Part 1: Nginx vs Apache Web Servers 1. Core Differences Between Nginx and Apache Nginx and Apache are two popular open-source web servers used to serve web content, handle HTTP requests, and act as reverse proxies.\nNginx vs Apache Feature Nginx Apache Architecture Asynchronous and event-driven, handling thousands of connections with relatively few worker processes. Process- or thread-based architecture using Multi-Processing Modules (MPMs). Static Content Highly efficient at serving static assets such as images, CSS, and JavaScript.",
+  "keywords": [
+    "nginx", "apache", "reverse-proxy", "load-balancing", "osi-model", "docker", "docker-networking", "devops"
+  ],
+  "articleBody": "Part 1: Nginx vs Apache Web Servers 1. Core Differences Between Nginx and Apache Nginx and Apache are two popular open-source web servers used to serve web content, handle HTTP requests, and act as reverse proxies.\nNginx vs Apache Feature Nginx Apache Architecture Asynchronous and event-driven, handling thousands of connections with relatively few worker processes. Process- or thread-based architecture using Multi-Processing Modules (MPMs). Static Content Highly efficient at serving static assets such as images, CSS, and JavaScript. Also supports static content, but can have higher per-connection overhead depending on configuration. Dynamic Content Passes requests to external processors such as PHP-FPM or application servers. Can integrate language processors directly through modules or communicate with external processors. Configuration Centralized configuration files. Supports centralized configuration and decentralized .htaccess files. Memory Usage Generally low and predictable under high concurrency. Can consume more memory depending on its MPM and workload. Modules Supports built-in and dynamically loadable modules, although module availability and compatibility vary. Has a large ecosystem of dynamically loadable modules. Important Architectural Difference Nginx: Event-Driven Architecture\nNginx uses an event-driven, asynchronous architecture.\nInstead of creating a separate process or thread for every connection, a small number of worker processes can handle many simultaneous connections.\nApache: Process/Thread-Based Architecture\nApache supports different Multi-Processing Modules (MPMs):\nPrefork: Uses separate processes. Worker: Uses multiple processes with multiple threads. Event: Uses an event-driven approach to handle connections efficiently. Therefore, Apache is not necessarily limited to one process per connection.\n2. When to Choose Nginx Nginx is particularly useful in the following scenarios:\nHigh concurrency and traffic: Handles large numbers of simultaneous connections efficiently. Reverse proxy and load balancing: Acts as a front-end traffic controller for Node.js, Python, Go, and Docker-based applications. Heavy static media: Efficiently serves images, videos, CSS, JavaScript, and other static assets. Microservices architecture: Provides a common entry point to multiple backend services. 3. When to Choose Apache Apache is useful in scenarios such as:\nShared hosting environments: Individual website owners can configure settings through .htaccess without requiring root access. WordPress and legacy PHP applications: Many existing CMS installations and plugins rely on .htaccess rules. Deep customization: Offers a broad module ecosystem for authentication, security, and other server features. Quick Comparison Choose Nginx when you need high concurrency, reverse proxying, and efficient traffic distribution. Choose Apache when you need .htaccess flexibility or compatibility with existing Apache-based applications. Part 2: Proxy Servers \u0026 Reverse Proxy Architecture 4. What is a Proxy? A proxy is an intermediary server that sits between a client (browser, mobile application, or curl) and another server.\nInstead of the client communicating directly with the destination server, its traffic passes through the proxy first.\nThere are two major types:\nA. Forward Proxy (Client-Side Proxy) A forward proxy sits in front of clients when they access external websites.\nClient | v Forward Proxy | v Internet | v Destination Website How it works:\nThe client sends a request to the forward proxy. The proxy forwards the request to the destination website. The website sees the proxy’s IP address as the source of the request. The response returns through the proxy. Use Cases:\nCorporate internet filtering. Outbound access control. Content caching. Monitoring employee internet usage. Hiding client IP addresses from destination websites. B. Reverse Proxy (Server-Side Proxy) A reverse proxy sits in front of backend application servers.\nClients connect to the reverse proxy, believing it is the destination server. The proxy forwards requests to the appropriate backend.\nClients | v Reverse Proxy Nginx | +------+------+ | | v v App Server 1 App Server 2 :8080 :8080 Use Cases:\nLoad balancing. SSL/TLS termination. Caching. Security headers. Request routing. Hiding internal backend server details. Forward Proxy vs Reverse Proxy Feature Forward Proxy Reverse Proxy Position In front of clients In front of backend servers Represents Client side Server side Main Purpose Controls outbound traffic Controls incoming traffic Hides Client IP from destination Backend server details from clients Example Corporate proxy Nginx reverse proxy 5. Layer 4 vs Layer 7 Proxy and Load Balancing A proxy or load balancer can operate at different OSI layers.\nLayer 4 (L4) Proxy / Load Balancer Operates at the Transport Layer.\nIt forwards TCP/UDP connections or traffic based primarily on:\nSource IP address. Destination IP address. Source port. Destination port. Protocol. It does not normally inspect HTTP URLs, cookies, or headers for routing decisions.\nExamples:\nHAProxy in TCP mode. AWS Network Load Balancer (NLB). Layer 7 (L7) Reverse Proxy Operates at the Application Layer.\nIt understands application-level protocols such as HTTP and HTTPS.\nIt can inspect:\nURLs and paths. HTTP headers. Cookies. Hostnames. Request methods. Example:\nClient | v Nginx Proxy | +-------+-------+ | | v v /api/* /static/* | | v v Backend Apps Static Files An L7 proxy can route:\n/api → Application servers. /static → Static content. /admin → Admin service. L4 vs L7 Comparison Feature Layer 4 Layer 7 OSI Layer Transport Application Understands TCP/UDP connections HTTP/HTTPS requests Routing Based On IP and ports URLs, headers, cookies, hostnames Protocol Awareness Transport-level Application-level Example AWS NLB Nginx, HAProxy HTTP mode, AWS ALB Remember:\nL4 decides where to forward traffic based on network connection information, while L7 can make decisions based on the actual application request.\nPart 3: OSI 7-Layer Networking Model 6. What is the OSI Model? OSI stands for Open Systems Interconnection.\nIt is a conceptual networking model that divides communication into seven layers.\nEach layer has a specific responsibility in transferring data between networked systems.\nOSI 7 Layers Layer Name Responsibility Examples 7 Application Provides network services to applications and APIs. HTTP, HTTPS, DNS, SMTP, FTP, SSH, gRPC, WebSockets 6 Presentation Handles data representation, formatting, encryption, and compression. TLS/SSL, JSON, Protocol Buffers, XML, gzip, JPEG, UTF-8 5 Session Establishes, manages, and terminates logical communication sessions. RPC sessions, database sessions, SMB sessions, TLS session resumption 4 Transport Provides end-to-end communication between processes using ports. TCP, UDP, port numbers, L4 load balancers 3 Network Routes packets across networks using logical IP addresses. IPv4, IPv6, ICMP, routers, VPC route tables 2 Data Link Transfers frames across a local network and handles MAC addressing. Ethernet, Wi-Fi, MAC addresses, switches, virtual Ethernet pairs 1 Physical Transmits raw bits through physical media. Ethernet cables, fiber optics, radio waves, physical NICs Layer 7: Application Layer What it does:\nProvides network services directly to user applications and APIs.\nExamples:\nHTTP/HTTPS. DNS. SMTP. FTP. SSH. gRPC. WebSockets. In our DevOps lab:\nC++ cpp-httplib endpoints. Nginx HTTP reverse-proxy routing. /api and /health endpoints. Layer 6: Presentation Layer What it does:\nHandles data formatting, serialization, compression, and encryption/decryption so both communicating systems can interpret data correctly.\nExamples:\nTLS/SSL encryption (HTTPS). JSON. Protocol Buffers (.proto). XML. gzip compression. JPEG. UTF-8 encoding. Layer 5: Session Layer What it does:\nEstablishes, manages, and terminates communication sessions or logical dialogs between endpoints.\nExamples:\nRPC/gRPC streams. Database connection sessions. SMB sessions. TLS session resumption. HTTP keep-alive (a related persistent-connection concept). Layer 4: Transport Layer What it does:\nProvides end-to-end communication between processes using port numbers, reliability, flow control, or low-latency datagrams.\nExamples:\nTCP (Transmission Control Protocol)\nConnection-oriented. Reliable and ordered byte stream. Used by HTTP and our C++ application on port 8080. UDP (User Datagram Protocol)\nConnectionless. Low-overhead datagram communication. Used by DNS and real-time voice/video applications. Port numbers:\nHTTP: 80. HTTPS: 443. C++ application: 8080. Layer 3: Network Layer What it does:\nRoutes packets across different networks and subnets using logical IP addresses.\nExamples:\nIPv4. IPv6. ICMP (ping). Routers. VPC route tables. Docker bridge subnets (e.g., 172.20.x.x). Layer 2: Data Link Layer What it does:\nTransfers frames across a single local network link between directly connected nodes.\nIt handles MAC addressing and error detection.\nExamples:\nEthernet (802.3). Wi-Fi (802.11). MAC addresses. Network switches. Virtual Ethernet (veth) pairs. Docker docker0 and bridge networking. Layer 1: Physical Layer What it does:\nTransmits raw bits (0s and 1s) as electrical, optical, or radio signals.\nExamples:\nCat6/Cat7 copper Ethernet cables. Fiber-optic cables. Wi-Fi radio waves. USB/PCIe links. Physical Network Interface Cards (NICs). Hubs and repeaters. Easy Way to Remember the OSI Layers +---------------------------+ | 7. Application | | HTTP, HTTPS, DNS, SSH | +---------------------------+ | 6. Presentation | | TLS, JSON, gzip | +---------------------------+ | 5. Session | | Sessions, RPC | +---------------------------+ | 4. Transport | | TCP, UDP, Ports | +---------------------------+ | 3. Network | | IP, ICMP, Routing | +---------------------------+ | 2. Data Link | | Ethernet, MAC, Switches | +---------------------------+ | 1. Physical | | Cables, Fiber, Radio | +---------------------------+ Note: The OSI model is a conceptual reference. Modern TCP/IP networking does not always map protocols into separate OSI layers perfectly. For example, TLS is commonly associated with the presentation layer conceptually, but in real implementations it operates between application protocols and the transport layer.\n7. Quick Troubleshooting Mental Model Across OSI Layers Understanding the OSI layers helps identify where a networking problem might originate.\nProblem Layer to Investigate What to Check Ping fails or wrong IP Layer 3 IP addressing, routing, subnets Connection refused Layer 4 Is the application listening on the expected port? Connection timeout Layers 3–4 Routing, firewall, security groups, port accessibility 502 Bad Gateway Layer 7 Nginx upstream availability, hostname, and port 404 on /api Layer 7 Nginx location rules and backend endpoint DNS resolution failure Application/Network stack DNS server, container DNS, hostname configuration Practical Example Suppose your C++ application runs inside a Docker container on port 8080.\nBrowser | v localhost:8080 | v Nginx Load Balancer | v app-server-1:8080 If you encounter:\nWrong IP: Investigate Layer 3. Connection refused: Check whether the application listens on 0.0.0.0:8080. 502 Bad Gateway: Check Nginx upstream configuration and backend connectivity. 404 Not Found: Check the URL path and application routing. Part 4: Hosting Types \u0026 Infrastructure 8. Different Types of Hosting Hosting is the process of providing computing resources to run websites, applications, APIs, and services.\nThere are several hosting models.\nA. Shared Hosting Multiple customers share the same physical server and its resources.\nCharacteristics:\nLow cost. Limited server-level control. Provider manages most infrastructure. Suitable for small websites and blogs. Example: Traditional WordPress hosting.\nB. VPS (Virtual Private Server) A physical server is divided into multiple virtual servers using virtualization technology.\nEach VPS has its own allocated resources and operating system environment.\nCharacteristics:\nMore control than shared hosting. Dedicated virtual CPU/RAM allocations. Root or administrator access. Suitable for small and medium applications. Example: Running Ubuntu with Nginx and Docker on a VPS.\nC. Dedicated Server An entire physical server is allocated to one customer.\nCharacteristics:\nFull hardware resources. High customization. More control over infrastructure. Higher cost and maintenance responsibility. Example: Running a high-traffic application on dedicated hardware.\nD. Cloud Hosting Applications run on cloud infrastructure using services provided by cloud providers.\nCharacteristics:\nOn-demand resources. Flexible scaling. Pay-as-you-go pricing. Managed databases, networking, storage, and compute services. Examples:\nAWS. Microsoft Azure. Google Cloud. Oracle Cloud Infrastructure (OCI). E. Container-Based Hosting Applications are packaged into containers and deployed using container runtimes or orchestration platforms.\nCharacteristics:\nPortable application environments. Consistent deployment. Resource isolation. Easy horizontal scaling. Supports microservices architectures. Examples:\nDocker. Kubernetes. Amazon ECS. Amazon EKS. Hosting Comparison Hosting Type Resource Sharing Control Cost Shared Hosting Shared Low Low VPS Virtualized resources Medium/High Medium Dedicated Entire physical server High High Cloud On-demand cloud resources High Variable Containers Depends on underlying infrastructure Application-level control Depends on infrastructure Part 5: Docker Networking \u0026 Container DNS 9. Why Use Container Names Instead of Hardcoded IP Addresses? In Docker, container IP addresses are dynamically assigned.\nFor example:\napp-server-1 → 172.20.0.2 app-server-2 → 172.20.0.3 nginx-lb → 172.20.0.4 These IP addresses can change when containers are removed and recreated.\nTherefore, hardcoding container IP addresses inside nginx.conf is not a reliable approach.\nInstead, use container names:\nupstream app_backend { server app-server-1:8080; server app-server-2:8080; } Docker’s built-in DNS resolves these names to their current container IP addresses on a user-defined bridge network.\nImportant: Nginx must be able to refresh DNS resolution when container IPs change. Depending on the Nginx configuration and version, a static upstream hostname can be resolved when Nginx loads its configuration. For dynamic updates, configure DNS resolution appropriately or reload Nginx after backend recreation.\n10. Why Create a Custom User-Defined Bridge Network? Instead of using Docker’s default bridge network, we created:\ndocker network create devops-network A user-defined bridge network provides several benefits.\n1. Automatic DNS Resolution Containers can communicate with each other using container names.\nExample:\napp-server-1 app-server-2 nginx-lb The default Docker bridge network does not provide the same automatic container-name resolution.\n2. Network Isolation Only containers connected to the same network can communicate through that network.\nThis prevents unrelated containers from automatically accessing the lab services.\n3. Dynamic IP Assignment Container IP addresses can change when containers are recreated.\nUsing container names avoids the need to manually update IP addresses in Nginx configuration.\n4. Easy Service Communication Nginx can communicate directly with the application containers using their internal ports.\nExample:\ndevops-network +-----------------------+ | | | nginx-lb | | | | | +-----+-----+ | | | | | | v v | | app-server-1 app-server-2 | :8080 :8080 | | | +-----------------------+ 11. What is BusyBox? Understanding busybox:1.36 BusyBox is an ultra-lightweight Linux utility package often called the Swiss Army Knife of Embedded Linux.\nIt combines many common Unix utilities into a single small executable.\nExamples include:\nls cp mv sh grep awk cat nslookup Breaking Down busybox:1.36 busybox:1.36 | | | +---- Version Tag | +------------ Image Name busybox\nSpecifies the official BusyBox Docker image available on Docker Hub.\n:1.36\nSpecifies the image tag corresponding to BusyBox version 1.36 instead of using the potentially changing latest tag.\nWhy use BusyBox?\nVery small image. Fast downloads. Useful networking utilities. Excellent for temporary debugging containers. Useful for lightweight scripts and init containers. Common Use Cases 1. Debugging and Testing\ndocker run -it --rm busybox:1.36 sh Starts a temporary interactive shell.\n2. Network Troubleshooting\ndocker run --rm \\ --network devops-network \\ busybox:1.36 \\ nslookup app-server-2 3. Lightweight Container Environments\nBusyBox can be used as a base image for applications that need only a minimal runtime environment, provided their binary and required libraries are compatible.\nImportant Limitations No built-in package manager like apt or apk. Commands are stripped-down versions of standard Linux utilities. Some advanced GNU command options may not be available. Not a complete replacement for Ubuntu or Debian. 12. Understanding the docker run BusyBox Networking Command Command:\ndocker run --rm \\ --network devops-network \\ busybox:1.36 \\ nslookup app-server-2 Step-by-Step Breakdown Argument Meaning docker run Creates and starts a new container. --rm Automatically removes the container after the command finishes. --network devops-network Connects the temporary container to the custom Docker network. busybox:1.36 Specifies the lightweight debugging image. nslookup app-server-2 Queries DNS to resolve the container name. \\ Shell line-continuation character. What Happens Internally? Docker creates a temporary BusyBox container. It attaches the container to devops-network. BusyBox executes nslookup. Docker’s internal DNS resolves app-server-2 to its container IP. The command prints the DNS result. --rm automatically removes the temporary container. Why Is This Pattern Useful? Production containers are often intentionally minimal.\nThey may not include tools such as:\nnslookup ping curl netstat Instead of installing debugging tools inside the application container, we can launch a temporary BusyBox container on the same network.\nThis is a clean and non-invasive debugging technique.\n13. What is nslookup? nslookup stands for Name Server Lookup.\nIt is a command-line utility used to query DNS servers and retrieve domain-to-IP mappings.\nExample:\nnslookup app-server-2 Possible output:\nServer: 127.0.0.11 Address: 127.0.0.11:53 Name: app-server-2 Address: 172.20.0.3 Here:\n127.0.0.11 is Docker’s embedded DNS resolver inside the container. app-server-2 is the container hostname being queried. 172.20.0.3 is the resolved container IP in this example. Remember: DNS allows us to use names instead of remembering dynamically assigned IP addresses.\nPart 6: Docker + Nginx Reverse Proxy Architecture 14. Why Remove -p 8081:8080 and -p 8082:8080 from Application Containers? In Phase 1, we ran application containers with host port mappings:\ndocker run -d \\ --name app-server-1 \\ -p 8081:8080 \\ devops-cpp-app:1.0 docker run -d \\ --name app-server-2 \\ -p 8082:8080 \\ devops-cpp-app:1.0 This exposed both application containers directly to the Docker host.\nIn Phase 2, we introduced Nginx as a reverse proxy and load balancer.\nNow Nginx acts as the single entry point.\nClient | v localhost:8080 | v nginx-lb | +--------+--------+ | | v v app-server-1 app-server-2 :8080 :8080 We no longer need to publish application container ports to the host.\nThe application containers can run with:\ndocker run -d \\ --name app-server-1 \\ --network devops-network \\ -e APP_SERVER_NAME=app-server-1 \\ devops-cpp-app:1.0 docker run -d \\ --name app-server-2 \\ --network devops-network \\ -e APP_SERVER_NAME=app-server-2 \\ devops-cpp-app:1.0 Nginx is published to the host:\n-p 8080:80 Why Is This Better? Nginx becomes the single public entry point. Application containers are not directly exposed through host ports. Backend traffic stays inside the Docker network. Security and routing are centralized. Clients do not need to know which backend server handles their requests. Important: Removing port publishing prevents direct host-port exposure, but it does not mean the containers are completely inaccessible from the host or other privileged Docker-connected environments.\n15. Why Does Nginx Use app-server-1:8080 Instead of localhost:8081? This is one of the most important Docker networking concepts.\nInside a container:\nlocalhost = 127.0.0.1 It always refers to the same container’s own network namespace.\nTherefore, inside nginx-lb:\nlocalhost refers to Nginx itself. app-server-1 refers to the first application container. app-server-2 refers to the second application container. Since all containers are connected to devops-network, Docker DNS resolves the application container names.\nCorrect Nginx configuration:\nupstream app_backend { server app-server-1:8080; server app-server-2:8080; } Incorrect approach:\nupstream app_backend { server localhost:8081; server localhost:8082; } The latter would attempt to reach ports on the Nginx container itself.\nRemember Host port: Used to access published container services from outside the container network. Container port: Used for communication with the application inside its container. Container name: Used to identify another container through Docker DNS. Part 7: Nginx Configuration \u0026 Load Balancing 16. What Do upstream, proxy_pass, and proxy_set_header Do? These are important directives inside nginx.conf.\nA. upstream The upstream directive defines a group of backend application servers.\nExample:\nupstream app_backend { server app-server-1:8080; server app-server-2:8080; } Here:\napp_backend is the upstream group name. app-server-1:8080 is the first backend. app-server-2:8080 is the second backend. By default, Nginx distributes requests using Round Robin.\nB. proxy_pass The proxy_pass directive forwards client requests to the specified backend or upstream group.\nExample:\nlocation / { proxy_pass http://app_backend; } When a client sends a request to Nginx, it forwards the request to one of the servers in app_backend.\nC. proxy_set_header When Nginx forwards a request, the backend may otherwise see Nginx’s connection as the immediate source.\nThe proxy_set_header directives preserve important original request metadata.\nExample:\nlocation / { proxy_pass http://app_backend; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; proxy_set_header X-Forwarded-Proto $scheme; } Header Purpose Host Preserves the original requested hostname. X-Real-IP Passes the client’s IP address to the backend. X-Forwarded-For Maintains the forwarded client IP chain. X-Forwarded-Proto Indicates whether the original client request used HTTP or HTTPS. Complete Nginx Configuration Example events {} http { upstream app_backend { server app-server-1:8080; server app-server-2:8080; } server { listen 80; location / { proxy_pass http://app_backend; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; proxy_set_header X-Forwarded-Proto $scheme; } } } 17. What Does -v \"$PWD/nginx.conf:/etc/nginx/nginx.conf:ro\" Do? Command:\ndocker run -d \\ --name nginx-lb \\ --network devops-network \\ -p 8080:80 \\ -v \"$PWD/nginx.conf:/etc/nginx/nginx.conf:ro\" \\ nginx:latest This uses a Docker bind mount.\nBreakdown Component Meaning -v Creates a mount between the host and container. $PWD Current working directory on the host. nginx.conf Configuration file on the host. /etc/nginx/nginx.conf Destination path inside the container. :ro Mounts the file as read-only. Why Use a Bind Mount? Keeps configuration files on the host. Allows editing Nginx configuration without rebuilding an image. Makes configuration reusable. Read-only mounting prevents the container from modifying the mounted configuration file. Important: Updating the host configuration file does not automatically reload Nginx. You must reload or restart Nginx to apply the changes.\nPart 8: Load Balancing Concepts 18. Why Do We Need a Load Balancer? Imagine your application receives 10,000 requests.\nIf only one application server handles all requests:\nCPU usage may increase significantly. Memory consumption may increase. Response times may become slower. The application may become unavailable under heavy traffic. Instead, we can run multiple application server instances and distribute incoming requests.\nWithout Load Balancing 10,000 Requests | v App Server 1 | v Overloaded With Load Balancing Clients | v Nginx Load Balancer | +------+------+ | | v v App Server 1 App Server 2 | | +------+------+ | v Shared Workload Benefits Distributes traffic across multiple application instances. Prevents a single backend from handling all requests. Supports horizontal scaling. Provides a single entry point for clients. Allows backend servers to be added or removed without changing the client URL. Can improve availability when properly configured with failure handling and health monitoring. Horizontal vs Vertical Scaling Vertical Scaling:\nIncrease the resources of an existing server.\nExample:\n2 CPU / 4 GB RAM | v 8 CPU / 16 GB RAM Horizontal Scaling:\nAdd more application server instances.\nApp Server 1 | v App Server 2 | v App Server 3 Nginx can distribute incoming requests across these instances.\n19. Different Nginx Load-Balancing Methods Nginx open-source supports multiple upstream load-balancing methods.\nLoad-Balancing Comparison Method Directive How It Works Best Use Case Round Robin Default Distributes requests sequentially across servers. Similar servers with uniform workloads. Weighted weight=N Gives higher-weighted servers proportionally more requests. Servers with different CPU/RAM capacities. Least Connections least_conn; Selects the server with the fewest active connections, considering weights. Requests with different processing times. IP Hash ip_hash; Uses the client’s IP address to select a backend consistently. Basic session persistence. Generic Hash hash $key; Uses a custom key to select a backend. Consistent routing and cache affinity. Random random; Selects a server randomly. Distributed traffic environments. Important: Weighted routing is a server parameter, not a separate load-balancing algorithm. It can be combined with supported methods.\nA. Round Robin (Default) Round Robin distributes requests sequentially.\nExample:\nupstream app_backend { server app-server-1:8080; server app-server-2:8080; } Request distribution:\nRequest 1 → app-server-1 Request 2 → app-server-2 Request 3 → app-server-1 Request 4 → app-server-2 No additional directive is required.\nB. Weighted Load Balancing Weighted load balancing sends proportionally more requests to servers with higher weights.\nExample:\nupstream app_backend { server app-server-1:8080 weight=3; server app-server-2:8080 weight=1; } Expected distribution over many requests:\napp-server-1 → Approximately 75% app-server-2 → Approximately 25% Useful when one backend has more CPU, RAM, or processing capacity than another.\nC. Least Connections The least_conn directive selects the backend with the fewest active connections, taking server weights into account.\nExample:\nupstream app_backend { least_conn; server app-server-1:8080; server app-server-2:8080; } Useful when requests take different amounts of time to complete.\nFor example, one request may finish in 100 ms while another takes 10 seconds.\nLeast Connections can help prevent one server from accumulating too many long-running requests.\nD. IP Hash The ip_hash directive uses the client’s IP address to select a backend.\nExample:\nupstream app_backend { ip_hash; server app-server-1:8080; server app-server-2:8080; } A returning client will generally be directed to the same backend while the server membership remains unchanged.\nUse Case:\nBasic session persistence when application sessions are stored locally on a backend.\nLimitation:\nIf multiple clients share the same public IP (for example, behind a corporate NAT), they may be directed to the same backend.\nIP Hash is not a replacement for shared session storage.\nE. Generic Hash Generic Hash allows you to choose a custom variable as the routing key.\nExample:\nupstream app_backend { hash $request_uri consistent; server app-server-1:8080; server app-server-2:8080; } Here:\n$request_uri is the routing key. Requests with the same URI generally map to the same backend. consistent minimizes remapping when servers are added or removed. Use Case:\nImproving cache locality by directing identical URLs to the same backend.\nYou can also use other variables, such as a suitable cookie or request parameter, depending on the application.\nF. Random Load Balancing The random directive selects a backend randomly.\nExample:\nupstream app_backend { random; server app-server-1:8080; server app-server-2:8080; } You can also combine random selection with Least Connections:\nupstream app_backend { random two least_conn; server app-server-1:8080; server app-server-2:8080; } This selects two servers randomly and sends the request to the one with fewer active connections.\nQuick Revision Round Robin → Sequential distribution Weighted → Based on server capacity Least Connections → Fewest active connections IP Hash → Based on client IP Generic Hash → Based on custom key Random → Random server selection Important: These are request distribution strategies, not guarantees of application availability. Open-source Nginx primarily uses passive upstream failure handling; active health checks are available through additional modules or commercial Nginx features.\nPart 9: Stateless vs Stateful Applications 20. What is the Difference Between Stateless and Stateful Applications? This is important when running multiple application containers behind a load balancer.\nStateless Application A stateless application does not maintain per-user session state in its own local memory or local disk between requests.\nEach request carries the information needed to process it, or the required state is stored in an external service.\nExample:\nNginx | +-----+-----+ | | v v Server 1 Server 2 | | +-----+-----+ | Any server can process the request Characteristics:\nAny healthy replica can process a request. Easy to scale horizontally. No dependency on a particular application instance for local session state. Works well with Round Robin and Least Connections. Stateful Application A stateful application maintains ongoing context or session data associated with a particular server instance or persistent storage.\nExamples:\nIn-memory user sessions stored on one server. User uploads stored only on one container’s filesystem. Application state stored in local memory. Characteristics:\nRequests may depend on previous requests. A particular server may need to handle subsequent requests. Scaling can be more complicated. Losing an instance can result in lost local state. How to Identify Whether an Application Is Stateless or Stateful? Ask these questions:\nDoes the application store user sessions in local memory? Does it save uploaded files only inside the container? Does it depend on data available only on one server? Can another application instance process the same user’s next request? If another instance can process the next request without losing required context, the application is generally stateless from the application-server perspective.\nHow to Make Stateful Applications Easier to Scale? Move shared state into external services.\nExamples:\nState Recommended Storage User sessions Redis or shared session database Application records PostgreSQL or MySQL Uploaded files Object storage or shared storage Cache Redis or Memcached This allows multiple application replicas to access the same state.\nPart 10: Capacity Planning \u0026 Monitoring 21. What is Capacity Planning? Capacity Planning means estimating how much infrastructure your application needs to handle current and future workloads.\nIt includes estimating:\nCPU requirements. RAM requirements. Disk storage. Network bandwidth. Number of application instances. Expected request volume. Example Imagine our lab has:\nWSL2 Environment: CPU : 12 CPUs RAM : Approximately 7.4 GiB Application: app-server-1 app-server-2 Reverse Proxy: nginx-lb Choosing -j2 during C++ compilation and running two application containers behind Nginx is a small-scale example of capacity planning.\nFor a production system, we would also measure real resource consumption, request rates, and response latency before deciding capacity.\n22. What is Monitoring? Monitoring means continuously collecting and observing information about running applications and infrastructure.\nThe goal is to understand whether the system is healthy, slow, overloaded, or failing.\nWhat Should We Monitor? 1. Infrastructure Metrics\nCPU usage. Memory usage. Disk usage. Network bandwidth. 2. Application Metrics\nRequest rate. Response latency. Error rate. HTTP 4xx responses. HTTP 5xx responses. 3. Logs\nNginx access logs. Nginx error logs. C++ application logs. Docker container logs. Monitoring Tools Tool Purpose Prometheus Collects and stores metrics. Grafana Visualizes metrics using dashboards. Node Exporter Exposes Linux system metrics. cAdvisor Collects container resource metrics. Loki Aggregates and stores logs. Remember:\nCapacity Planning helps determine how much infrastructure is required, while Monitoring tells us how the existing infrastructure is performing.\nPart 11: Nginx Troubleshooting \u0026 Practical Commands 23. What Does docker exec nginx-lb nginx -t Mean? Command:\ndocker exec nginx-lb nginx -t In this command, -t is an Nginx flag, not a Docker flag.\nIt tests the Nginx configuration for syntax errors.\nCommand Breakdown Component Meaning docker exec Executes a command inside an existing running container. nginx-lb Name of the running Nginx container. nginx Nginx executable inside the container. -t Tests the Nginx configuration. What Does Nginx Check? Syntax errors. Invalid directives. Missing configuration files. Invalid configuration structure. Problems in included configuration files. Example output:\nnginx: the configuration file /etc/nginx/nginx.conf syntax is ok nginx: configuration file /etc/nginx/nginx.conf test is successful Why Is This Useful? Before reloading Nginx, we should validate the configuration.\nIf the syntax is incorrect, Nginx will report the error instead of applying the invalid configuration.\nTest and Reload Nginx docker exec nginx-lb nginx -t If successful:\ndocker exec nginx-lb nginx -s reload The reload command applies the updated configuration without requiring a full container restart.\n24. Troubleshooting Exercises Problem Command Purpose Container not running docker ps -a Check container status. Nginx errors docker logs nginx-lb Inspect Nginx logs. Application errors docker logs app-server-1 Inspect application logs. Nginx syntax error docker exec nginx-lb nginx -t Validate Nginx configuration. Network details docker network inspect devops-network Inspect Docker network configuration. DNS resolution docker run --rm --network devops-network busybox:1.36 nslookup app-server-2 Check container DNS resolution. Restart Nginx docker restart nginx-lb Restart the Nginx container. Reload Nginx docker exec nginx-lb nginx -s reload Apply updated Nginx configuration. Inspect container docker inspect nginx-lb Inspect container details. Check running containers docker ps List active containers. Recommended Troubleshooting Sequence When the application is not accessible:\nStep 1: Check containers\ndocker ps -a Step 2: Check application logs\ndocker logs app-server-1 docker logs app-server-2 Step 3: Check Nginx logs\ndocker logs nginx-lb Step 4: Validate Nginx configuration\ndocker exec nginx-lb nginx -t Step 5: Inspect Docker networking\ndocker network inspect devops-network Step 6: Test DNS resolution\ndocker run --rm \\ --network devops-network \\ busybox:1.36 \\ nslookup app-server-1 Step 7: Test application connectivity\nIf the application exposes an HTTP health endpoint:\ndocker run --rm \\ --network devops-network \\ busybox:1.36 \\ wget -qO- http://app-server-1:8080/health Step 8: Test through Nginx\ncurl http://localhost:8080/health This sequence helps isolate whether the problem is related to the application, Docker DNS, networking, or Nginx routing.\nPart 12: Key Takeaways Today’s learning covered the following major DevOps concepts:\n1. Web Servers Nginx vs Apache. Event-driven vs process/thread-based architectures. When to choose Nginx or Apache. 2. Proxy Architecture Forward proxy vs reverse proxy. Layer 4 vs Layer 7 load balancing. Reverse proxy use cases. 3. Networking Fundamentals OSI 7-layer model. TCP vs UDP. IP addresses, ports, MAC addresses, and DNS. Troubleshooting using OSI layers. 4. Hosting Infrastructure Shared hosting. VPS. Dedicated servers. Cloud hosting. Container-based hosting. 5. Docker Networking Custom bridge networks. Docker embedded DNS. Dynamic container IP addresses. Container-name-based communication. BusyBox for temporary network debugging. nslookup for DNS troubleshooting. 6. Nginx \u0026 Load Balancing upstream. proxy_pass. proxy_set_header. Reverse proxy architecture. Round Robin, Weighted, Least Connections, IP Hash, Generic Hash, and Random. 7. Application Architecture Stateless vs Stateful applications. Horizontal vs Vertical scaling. Capacity Planning. Monitoring. 8. Troubleshooting Nginx configuration validation. Docker logs. Docker network inspection. DNS resolution testing. Backend connectivity testing. Next Learning Focus …?\n",
+  "wordCount" : "5215",
+  "inLanguage": "en",
+  "datePublished": "2026-12-13T00:00:00Z",
+  "dateModified": "2026-12-13T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Ajmal Akram"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://Cyber-Aju.github.io/Blog/posts/devops_day02_131226/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Loner Bytes",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://Cyber-Aju.github.io/Blog/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://Cyber-Aju.github.io/Blog/" accesskey="h" title="Loner Bytes (Alt + H)">Loner Bytes</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://Cyber-Aju.github.io/Blog/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://Cyber-Aju.github.io/Blog/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://Cyber-Aju.github.io/Blog/archives/" title="Archives">
+                    <span>Archives</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title">
+      Learnings of the Day 13/12
+    </h1>
+    <div class="post-meta"><span title='2026-12-13 00:00:00 +0000 UTC'>December 13, 2026</span>&nbsp;·&nbsp;25 min&nbsp;·&nbsp;Ajmal Akram
+
+</div>
+  </header> 
+  <div class="post-content"><h1 id="part-1-nginx-vs-apache-web-servers">Part 1: Nginx vs Apache Web Servers<a hidden class="anchor" aria-hidden="true" href="#part-1-nginx-vs-apache-web-servers">#</a></h1>
+<h2 id="1-core-differences-between-nginx-and-apache">1. Core Differences Between Nginx and Apache<a hidden class="anchor" aria-hidden="true" href="#1-core-differences-between-nginx-and-apache">#</a></h2>
+<p>Nginx and Apache are two popular open-source web servers used to serve web content, handle HTTP requests, and act as reverse proxies.</p>
+<h3 id="nginx-vs-apache">Nginx vs Apache<a hidden class="anchor" aria-hidden="true" href="#nginx-vs-apache">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Nginx</th>
+<th>Apache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture</td>
+<td>Asynchronous and event-driven, handling thousands of connections with relatively few worker processes.</td>
+<td>Process- or thread-based architecture using Multi-Processing Modules (MPMs).</td>
+</tr>
+<tr>
+<td>Static Content</td>
+<td>Highly efficient at serving static assets such as images, CSS, and JavaScript.</td>
+<td>Also supports static content, but can have higher per-connection overhead depending on configuration.</td>
+</tr>
+<tr>
+<td>Dynamic Content</td>
+<td>Passes requests to external processors such as PHP-FPM or application servers.</td>
+<td>Can integrate language processors directly through modules or communicate with external processors.</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>Centralized configuration files.</td>
+<td>Supports centralized configuration and decentralized <code>.htaccess</code> files.</td>
+</tr>
+<tr>
+<td>Memory Usage</td>
+<td>Generally low and predictable under high concurrency.</td>
+<td>Can consume more memory depending on its MPM and workload.</td>
+</tr>
+<tr>
+<td>Modules</td>
+<td>Supports built-in and dynamically loadable modules, although module availability and compatibility vary.</td>
+<td>Has a large ecosystem of dynamically loadable modules.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="important-architectural-difference">Important Architectural Difference<a hidden class="anchor" aria-hidden="true" href="#important-architectural-difference">#</a></h3>
+<p><strong>Nginx: Event-Driven Architecture</strong></p>
+<p>Nginx uses an event-driven, asynchronous architecture.</p>
+<p>Instead of creating a separate process or thread for every connection, a small number of worker processes can handle many simultaneous connections.</p>
+<p><strong>Apache: Process/Thread-Based Architecture</strong></p>
+<p>Apache supports different Multi-Processing Modules (MPMs):</p>
+<ul>
+<li>Prefork: Uses separate processes.</li>
+<li>Worker: Uses multiple processes with multiple threads.</li>
+<li>Event: Uses an event-driven approach to handle connections efficiently.</li>
+</ul>
+<p>Therefore, Apache is not necessarily limited to one process per connection.</p>
+<h2 id="2-when-to-choose-nginx">2. When to Choose Nginx<a hidden class="anchor" aria-hidden="true" href="#2-when-to-choose-nginx">#</a></h2>
+<p>Nginx is particularly useful in the following scenarios:</p>
+<ol>
+<li><strong>High concurrency and traffic:</strong> Handles large numbers of simultaneous connections efficiently.</li>
+<li><strong>Reverse proxy and load balancing:</strong> Acts as a front-end traffic controller for Node.js, Python, Go, and Docker-based applications.</li>
+<li><strong>Heavy static media:</strong> Efficiently serves images, videos, CSS, JavaScript, and other static assets.</li>
+<li><strong>Microservices architecture:</strong> Provides a common entry point to multiple backend services.</li>
+</ol>
+<h2 id="3-when-to-choose-apache">3. When to Choose Apache<a hidden class="anchor" aria-hidden="true" href="#3-when-to-choose-apache">#</a></h2>
+<p>Apache is useful in scenarios such as:</p>
+<ol>
+<li><strong>Shared hosting environments:</strong> Individual website owners can configure settings through <code>.htaccess</code> without requiring root access.</li>
+<li><strong>WordPress and legacy PHP applications:</strong> Many existing CMS installations and plugins rely on <code>.htaccess</code> rules.</li>
+<li><strong>Deep customization:</strong> Offers a broad module ecosystem for authentication, security, and other server features.</li>
+</ol>
+<h3 id="quick-comparison">Quick Comparison<a hidden class="anchor" aria-hidden="true" href="#quick-comparison">#</a></h3>
+<ul>
+<li>Choose Nginx when you need high concurrency, reverse proxying, and efficient traffic distribution.</li>
+<li>Choose Apache when you need <code>.htaccess</code> flexibility or compatibility with existing Apache-based applications.</li>
+</ul>
+<hr>
+<h1 id="part-2-proxy-servers--reverse-proxy-architecture">Part 2: Proxy Servers &amp; Reverse Proxy Architecture<a hidden class="anchor" aria-hidden="true" href="#part-2-proxy-servers--reverse-proxy-architecture">#</a></h1>
+<h2 id="4-what-is-a-proxy">4. What is a Proxy?<a hidden class="anchor" aria-hidden="true" href="#4-what-is-a-proxy">#</a></h2>
+<p>A <strong>proxy is an intermediary server</strong> that sits between a client (browser, mobile application, or <code>curl</code>) and another server.</p>
+<p>Instead of the client communicating directly with the destination server, its traffic passes through the proxy first.</p>
+<p>There are two major types:</p>
+<h3 id="a-forward-proxy-client-side-proxy">A. Forward Proxy (Client-Side Proxy)<a hidden class="anchor" aria-hidden="true" href="#a-forward-proxy-client-side-proxy">#</a></h3>
+<p>A forward proxy sits in front of clients when they access external websites.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>       Client
+</span></span><span style="display:flex;"><span>          |
+</span></span><span style="display:flex;"><span>          v
+</span></span><span style="display:flex;"><span>    Forward Proxy
+</span></span><span style="display:flex;"><span>          |
+</span></span><span style="display:flex;"><span>          v
+</span></span><span style="display:flex;"><span>     Internet
+</span></span><span style="display:flex;"><span>          |
+</span></span><span style="display:flex;"><span>          v
+</span></span><span style="display:flex;"><span>    Destination
+</span></span><span style="display:flex;"><span>       Website
+</span></span></code></pre></div><p><strong>How it works:</strong></p>
+<ol>
+<li>The client sends a request to the forward proxy.</li>
+<li>The proxy forwards the request to the destination website.</li>
+<li>The website sees the proxy&rsquo;s IP address as the source of the request.</li>
+<li>The response returns through the proxy.</li>
+</ol>
+<p><strong>Use Cases:</strong></p>
+<ul>
+<li>Corporate internet filtering.</li>
+<li>Outbound access control.</li>
+<li>Content caching.</li>
+<li>Monitoring employee internet usage.</li>
+<li>Hiding client IP addresses from destination websites.</li>
+</ul>
+<h3 id="b-reverse-proxy-server-side-proxy">B. Reverse Proxy (Server-Side Proxy)<a hidden class="anchor" aria-hidden="true" href="#b-reverse-proxy-server-side-proxy">#</a></h3>
+<p>A reverse proxy sits in front of backend application servers.</p>
+<p>Clients connect to the reverse proxy, believing it is the destination server. The proxy forwards requests to the appropriate backend.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>           Clients
+</span></span><span style="display:flex;"><span>              |
+</span></span><span style="display:flex;"><span>              v
+</span></span><span style="display:flex;"><span>       Reverse Proxy
+</span></span><span style="display:flex;"><span>           Nginx
+</span></span><span style="display:flex;"><span>              |
+</span></span><span style="display:flex;"><span>       +------+------+
+</span></span><span style="display:flex;"><span>       |             |
+</span></span><span style="display:flex;"><span>       v             v
+</span></span><span style="display:flex;"><span>  App Server 1   App Server 2
+</span></span><span style="display:flex;"><span>    :8080          :8080
+</span></span></code></pre></div><p><strong>Use Cases:</strong></p>
+<ul>
+<li>Load balancing.</li>
+<li>SSL/TLS termination.</li>
+<li>Caching.</li>
+<li>Security headers.</li>
+<li>Request routing.</li>
+<li>Hiding internal backend server details.</li>
+</ul>
+<h3 id="forward-proxy-vs-reverse-proxy">Forward Proxy vs Reverse Proxy<a hidden class="anchor" aria-hidden="true" href="#forward-proxy-vs-reverse-proxy">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Forward Proxy</th>
+<th>Reverse Proxy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position</td>
+<td>In front of clients</td>
+<td>In front of backend servers</td>
+</tr>
+<tr>
+<td>Represents</td>
+<td>Client side</td>
+<td>Server side</td>
+</tr>
+<tr>
+<td>Main Purpose</td>
+<td>Controls outbound traffic</td>
+<td>Controls incoming traffic</td>
+</tr>
+<tr>
+<td>Hides</td>
+<td>Client IP from destination</td>
+<td>Backend server details from clients</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Corporate proxy</td>
+<td>Nginx reverse proxy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-layer-4-vs-layer-7-proxy-and-load-balancing">5. Layer 4 vs Layer 7 Proxy and Load Balancing<a hidden class="anchor" aria-hidden="true" href="#5-layer-4-vs-layer-7-proxy-and-load-balancing">#</a></h2>
+<p>A proxy or load balancer can operate at different OSI layers.</p>
+<h3 id="layer-4-l4-proxy--load-balancer">Layer 4 (L4) Proxy / Load Balancer<a hidden class="anchor" aria-hidden="true" href="#layer-4-l4-proxy--load-balancer">#</a></h3>
+<p>Operates at the Transport Layer.</p>
+<p>It forwards TCP/UDP connections or traffic based primarily on:</p>
+<ul>
+<li>Source IP address.</li>
+<li>Destination IP address.</li>
+<li>Source port.</li>
+<li>Destination port.</li>
+<li>Protocol.</li>
+</ul>
+<p>It does not normally inspect HTTP URLs, cookies, or headers for routing decisions.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>HAProxy in TCP mode.</li>
+<li>AWS Network Load Balancer (NLB).</li>
+</ul>
+<h3 id="layer-7-l7-reverse-proxy">Layer 7 (L7) Reverse Proxy<a hidden class="anchor" aria-hidden="true" href="#layer-7-l7-reverse-proxy">#</a></h3>
+<p>Operates at the Application Layer.</p>
+<p>It understands application-level protocols such as HTTP and HTTPS.</p>
+<p>It can inspect:</p>
+<ul>
+<li>URLs and paths.</li>
+<li>HTTP headers.</li>
+<li>Cookies.</li>
+<li>Hostnames.</li>
+<li>Request methods.</li>
+</ul>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                  Client
+</span></span><span style="display:flex;"><span>                     |
+</span></span><span style="display:flex;"><span>                     v
+</span></span><span style="display:flex;"><span>                Nginx Proxy
+</span></span><span style="display:flex;"><span>                     |
+</span></span><span style="display:flex;"><span>             +-------+-------+
+</span></span><span style="display:flex;"><span>             |               |
+</span></span><span style="display:flex;"><span>             v               v
+</span></span><span style="display:flex;"><span>          /api/*          /static/*
+</span></span><span style="display:flex;"><span>             |               |
+</span></span><span style="display:flex;"><span>             v               v
+</span></span><span style="display:flex;"><span>       Backend Apps       Static Files
+</span></span></code></pre></div><p>An L7 proxy can route:</p>
+<ul>
+<li><code>/api</code> → Application servers.</li>
+<li><code>/static</code> → Static content.</li>
+<li><code>/admin</code> → Admin service.</li>
+</ul>
+<h3 id="l4-vs-l7-comparison">L4 vs L7 Comparison<a hidden class="anchor" aria-hidden="true" href="#l4-vs-l7-comparison">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Layer 4</th>
+<th>Layer 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OSI Layer</td>
+<td>Transport</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>Understands</td>
+<td>TCP/UDP connections</td>
+<td>HTTP/HTTPS requests</td>
+</tr>
+<tr>
+<td>Routing Based On</td>
+<td>IP and ports</td>
+<td>URLs, headers, cookies, hostnames</td>
+</tr>
+<tr>
+<td>Protocol Awareness</td>
+<td>Transport-level</td>
+<td>Application-level</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>AWS NLB</td>
+<td>Nginx, HAProxy HTTP mode, AWS ALB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remember:</strong></p>
+<p>L4 decides where to forward traffic based on network connection information, while L7 can make decisions based on the actual application request.</p>
+<hr>
+<h1 id="part-3-osi-7-layer-networking-model">Part 3: OSI 7-Layer Networking Model<a hidden class="anchor" aria-hidden="true" href="#part-3-osi-7-layer-networking-model">#</a></h1>
+<h2 id="6-what-is-the-osi-model">6. What is the OSI Model?<a hidden class="anchor" aria-hidden="true" href="#6-what-is-the-osi-model">#</a></h2>
+<p>OSI stands for <strong>Open Systems Interconnection</strong>.</p>
+<p>It is a conceptual networking model that divides communication into seven layers.</p>
+<p>Each layer has a specific responsibility in transferring data between networked systems.</p>
+<h3 id="osi-7-layers">OSI 7 Layers<a hidden class="anchor" aria-hidden="true" href="#osi-7-layers">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Name</th>
+<th>Responsibility</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Application</td>
+<td>Provides network services to applications and APIs.</td>
+<td>HTTP, HTTPS, DNS, SMTP, FTP, SSH, gRPC, WebSockets</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Presentation</td>
+<td>Handles data representation, formatting, encryption, and compression.</td>
+<td>TLS/SSL, JSON, Protocol Buffers, XML, gzip, JPEG, UTF-8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Session</td>
+<td>Establishes, manages, and terminates logical communication sessions.</td>
+<td>RPC sessions, database sessions, SMB sessions, TLS session resumption</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Transport</td>
+<td>Provides end-to-end communication between processes using ports.</td>
+<td>TCP, UDP, port numbers, L4 load balancers</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network</td>
+<td>Routes packets across networks using logical IP addresses.</td>
+<td>IPv4, IPv6, ICMP, routers, VPC route tables</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Data Link</td>
+<td>Transfers frames across a local network and handles MAC addressing.</td>
+<td>Ethernet, Wi-Fi, MAC addresses, switches, virtual Ethernet pairs</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Physical</td>
+<td>Transmits raw bits through physical media.</td>
+<td>Ethernet cables, fiber optics, radio waves, physical NICs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layer-7-application-layer">Layer 7: Application Layer<a hidden class="anchor" aria-hidden="true" href="#layer-7-application-layer">#</a></h3>
+<p><strong>What it does:</strong></p>
+<p>Provides network services directly to user applications and APIs.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>HTTP/HTTPS.</li>
+<li>DNS.</li>
+<li>SMTP.</li>
+<li>FTP.</li>
+<li>SSH.</li>
+<li>gRPC.</li>
+<li>WebSockets.</li>
+</ul>
+<p>In our DevOps lab:</p>
+<ul>
+<li>C++ <code>cpp-httplib</code> endpoints.</li>
+<li>Nginx HTTP reverse-proxy routing.</li>
+<li><code>/api</code> and <code>/health</code> endpoints.</li>
+</ul>
+<h3 id="layer-6-presentation-layer">Layer 6: Presentation Layer<a hidden class="anchor" aria-hidden="true" href="#layer-6-presentation-layer">#</a></h3>
+<p><strong>What it does:</strong></p>
+<p>Handles data formatting, serialization, compression, and encryption/decryption so both communicating systems can interpret data correctly.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>TLS/SSL encryption (HTTPS).</li>
+<li>JSON.</li>
+<li>Protocol Buffers (<code>.proto</code>).</li>
+<li>XML.</li>
+<li>gzip compression.</li>
+<li>JPEG.</li>
+<li>UTF-8 encoding.</li>
+</ul>
+<h3 id="layer-5-session-layer">Layer 5: Session Layer<a hidden class="anchor" aria-hidden="true" href="#layer-5-session-layer">#</a></h3>
+<p><strong>What it does:</strong></p>
+<p>Establishes, manages, and terminates communication sessions or logical dialogs between endpoints.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>RPC/gRPC streams.</li>
+<li>Database connection sessions.</li>
+<li>SMB sessions.</li>
+<li>TLS session resumption.</li>
+<li>HTTP keep-alive (a related persistent-connection concept).</li>
+</ul>
+<h3 id="layer-4-transport-layer">Layer 4: Transport Layer<a hidden class="anchor" aria-hidden="true" href="#layer-4-transport-layer">#</a></h3>
+<p><strong>What it does:</strong></p>
+<p>Provides end-to-end communication between processes using port numbers, reliability, flow control, or low-latency datagrams.</p>
+<p><strong>Examples:</strong></p>
+<p><strong>TCP (Transmission Control Protocol)</strong></p>
+<ul>
+<li>Connection-oriented.</li>
+<li>Reliable and ordered byte stream.</li>
+<li>Used by HTTP and our C++ application on port <code>8080</code>.</li>
+</ul>
+<p><strong>UDP (User Datagram Protocol)</strong></p>
+<ul>
+<li>Connectionless.</li>
+<li>Low-overhead datagram communication.</li>
+<li>Used by DNS and real-time voice/video applications.</li>
+</ul>
+<p><strong>Port numbers:</strong></p>
+<ul>
+<li>HTTP: 80.</li>
+<li>HTTPS: 443.</li>
+<li>C++ application: 8080.</li>
+</ul>
+<h3 id="layer-3-network-layer">Layer 3: Network Layer<a hidden class="anchor" aria-hidden="true" href="#layer-3-network-layer">#</a></h3>
+<p><strong>What it does:</strong></p>
+<p>Routes packets across different networks and subnets using logical IP addresses.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>IPv4.</li>
+<li>IPv6.</li>
+<li>ICMP (ping).</li>
+<li>Routers.</li>
+<li>VPC route tables.</li>
+<li>Docker bridge subnets (e.g., <code>172.20.x.x</code>).</li>
+</ul>
+<h3 id="layer-2-data-link-layer">Layer 2: Data Link Layer<a hidden class="anchor" aria-hidden="true" href="#layer-2-data-link-layer">#</a></h3>
+<p><strong>What it does:</strong></p>
+<p>Transfers frames across a single local network link between directly connected nodes.</p>
+<p>It handles MAC addressing and error detection.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Ethernet (802.3).</li>
+<li>Wi-Fi (802.11).</li>
+<li>MAC addresses.</li>
+<li>Network switches.</li>
+<li>Virtual Ethernet (veth) pairs.</li>
+<li>Docker <code>docker0</code> and bridge networking.</li>
+</ul>
+<h3 id="layer-1-physical-layer">Layer 1: Physical Layer<a hidden class="anchor" aria-hidden="true" href="#layer-1-physical-layer">#</a></h3>
+<p><strong>What it does:</strong></p>
+<p>Transmits raw bits (0s and 1s) as electrical, optical, or radio signals.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Cat6/Cat7 copper Ethernet cables.</li>
+<li>Fiber-optic cables.</li>
+<li>Wi-Fi radio waves.</li>
+<li>USB/PCIe links.</li>
+<li>Physical Network Interface Cards (NICs).</li>
+<li>Hubs and repeaters.</li>
+</ul>
+<h3 id="easy-way-to-remember-the-osi-layers">Easy Way to Remember the OSI Layers<a hidden class="anchor" aria-hidden="true" href="#easy-way-to-remember-the-osi-layers">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>+---------------------------+
+</span></span><span style="display:flex;"><span>| 7. Application            |
+</span></span><span style="display:flex;"><span>| HTTP, HTTPS, DNS, SSH     |
+</span></span><span style="display:flex;"><span>+---------------------------+
+</span></span><span style="display:flex;"><span>| 6. Presentation           |
+</span></span><span style="display:flex;"><span>| TLS, JSON, gzip           |
+</span></span><span style="display:flex;"><span>+---------------------------+
+</span></span><span style="display:flex;"><span>| 5. Session                |
+</span></span><span style="display:flex;"><span>| Sessions, RPC              |
+</span></span><span style="display:flex;"><span>+---------------------------+
+</span></span><span style="display:flex;"><span>| 4. Transport              |
+</span></span><span style="display:flex;"><span>| TCP, UDP, Ports           |
+</span></span><span style="display:flex;"><span>+---------------------------+
+</span></span><span style="display:flex;"><span>| 3. Network                |
+</span></span><span style="display:flex;"><span>| IP, ICMP, Routing         |
+</span></span><span style="display:flex;"><span>+---------------------------+
+</span></span><span style="display:flex;"><span>| 2. Data Link              |
+</span></span><span style="display:flex;"><span>| Ethernet, MAC, Switches   |
+</span></span><span style="display:flex;"><span>+---------------------------+
+</span></span><span style="display:flex;"><span>| 1. Physical               |
+</span></span><span style="display:flex;"><span>| Cables, Fiber, Radio      |
+</span></span><span style="display:flex;"><span>+---------------------------+
+</span></span></code></pre></div><p><strong>Note:</strong> The OSI model is a conceptual reference. Modern TCP/IP networking does not always map protocols into separate OSI layers perfectly. For example, TLS is commonly associated with the presentation layer conceptually, but in real implementations it operates between application protocols and the transport layer.</p>
+<h2 id="7-quick-troubleshooting-mental-model-across-osi-layers">7. Quick Troubleshooting Mental Model Across OSI Layers<a hidden class="anchor" aria-hidden="true" href="#7-quick-troubleshooting-mental-model-across-osi-layers">#</a></h2>
+<p>Understanding the OSI layers helps identify where a networking problem might originate.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Layer to Investigate</th>
+<th>What to Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ping fails or wrong IP</td>
+<td>Layer 3</td>
+<td>IP addressing, routing, subnets</td>
+</tr>
+<tr>
+<td>Connection refused</td>
+<td>Layer 4</td>
+<td>Is the application listening on the expected port?</td>
+</tr>
+<tr>
+<td>Connection timeout</td>
+<td>Layers 3–4</td>
+<td>Routing, firewall, security groups, port accessibility</td>
+</tr>
+<tr>
+<td>502 Bad Gateway</td>
+<td>Layer 7</td>
+<td>Nginx upstream availability, hostname, and port</td>
+</tr>
+<tr>
+<td>404 on <code>/api</code></td>
+<td>Layer 7</td>
+<td>Nginx location rules and backend endpoint</td>
+</tr>
+<tr>
+<td>DNS resolution failure</td>
+<td>Application/Network stack</td>
+<td>DNS server, container DNS, hostname configuration</td>
+</tr>
+</tbody>
+</table>
+<h3 id="practical-example">Practical Example<a hidden class="anchor" aria-hidden="true" href="#practical-example">#</a></h3>
+<p>Suppose your C++ application runs inside a Docker container on port <code>8080</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Browser
+</span></span><span style="display:flex;"><span>   |
+</span></span><span style="display:flex;"><span>   v
+</span></span><span style="display:flex;"><span>localhost:8080
+</span></span><span style="display:flex;"><span>   |
+</span></span><span style="display:flex;"><span>   v
+</span></span><span style="display:flex;"><span>Nginx Load Balancer
+</span></span><span style="display:flex;"><span>   |
+</span></span><span style="display:flex;"><span>   v
+</span></span><span style="display:flex;"><span>app-server-1:8080
+</span></span></code></pre></div><p>If you encounter:</p>
+<ul>
+<li>Wrong IP: Investigate Layer 3.</li>
+<li>Connection refused: Check whether the application listens on <code>0.0.0.0:8080</code>.</li>
+<li>502 Bad Gateway: Check Nginx upstream configuration and backend connectivity.</li>
+<li>404 Not Found: Check the URL path and application routing.</li>
+</ul>
+<hr>
+<h1 id="part-4-hosting-types--infrastructure">Part 4: Hosting Types &amp; Infrastructure<a hidden class="anchor" aria-hidden="true" href="#part-4-hosting-types--infrastructure">#</a></h1>
+<h2 id="8-different-types-of-hosting">8. Different Types of Hosting<a hidden class="anchor" aria-hidden="true" href="#8-different-types-of-hosting">#</a></h2>
+<p>Hosting is the process of providing computing resources to run websites, applications, APIs, and services.</p>
+<p>There are several hosting models.</p>
+<h3 id="a-shared-hosting">A. Shared Hosting<a hidden class="anchor" aria-hidden="true" href="#a-shared-hosting">#</a></h3>
+<p>Multiple customers share the same physical server and its resources.</p>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>Low cost.</li>
+<li>Limited server-level control.</li>
+<li>Provider manages most infrastructure.</li>
+<li>Suitable for small websites and blogs.</li>
+</ul>
+<p><strong>Example:</strong> Traditional WordPress hosting.</p>
+<h3 id="b-vps-virtual-private-server">B. VPS (Virtual Private Server)<a hidden class="anchor" aria-hidden="true" href="#b-vps-virtual-private-server">#</a></h3>
+<p>A physical server is divided into multiple virtual servers using virtualization technology.</p>
+<p>Each VPS has its own allocated resources and operating system environment.</p>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>More control than shared hosting.</li>
+<li>Dedicated virtual CPU/RAM allocations.</li>
+<li>Root or administrator access.</li>
+<li>Suitable for small and medium applications.</li>
+</ul>
+<p><strong>Example:</strong> Running Ubuntu with Nginx and Docker on a VPS.</p>
+<h3 id="c-dedicated-server">C. Dedicated Server<a hidden class="anchor" aria-hidden="true" href="#c-dedicated-server">#</a></h3>
+<p>An entire physical server is allocated to one customer.</p>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>Full hardware resources.</li>
+<li>High customization.</li>
+<li>More control over infrastructure.</li>
+<li>Higher cost and maintenance responsibility.</li>
+</ul>
+<p><strong>Example:</strong> Running a high-traffic application on dedicated hardware.</p>
+<h3 id="d-cloud-hosting">D. Cloud Hosting<a hidden class="anchor" aria-hidden="true" href="#d-cloud-hosting">#</a></h3>
+<p>Applications run on cloud infrastructure using services provided by cloud providers.</p>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>On-demand resources.</li>
+<li>Flexible scaling.</li>
+<li>Pay-as-you-go pricing.</li>
+<li>Managed databases, networking, storage, and compute services.</li>
+</ul>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>AWS.</li>
+<li>Microsoft Azure.</li>
+<li>Google Cloud.</li>
+<li>Oracle Cloud Infrastructure (OCI).</li>
+</ul>
+<h3 id="e-container-based-hosting">E. Container-Based Hosting<a hidden class="anchor" aria-hidden="true" href="#e-container-based-hosting">#</a></h3>
+<p>Applications are packaged into containers and deployed using container runtimes or orchestration platforms.</p>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>Portable application environments.</li>
+<li>Consistent deployment.</li>
+<li>Resource isolation.</li>
+<li>Easy horizontal scaling.</li>
+<li>Supports microservices architectures.</li>
+</ul>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Docker.</li>
+<li>Kubernetes.</li>
+<li>Amazon ECS.</li>
+<li>Amazon EKS.</li>
+</ul>
+<h3 id="hosting-comparison">Hosting Comparison<a hidden class="anchor" aria-hidden="true" href="#hosting-comparison">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Hosting Type</th>
+<th>Resource Sharing</th>
+<th>Control</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared Hosting</td>
+<td>Shared</td>
+<td>Low</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>VPS</td>
+<td>Virtualized resources</td>
+<td>Medium/High</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Dedicated</td>
+<td>Entire physical server</td>
+<td>High</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Cloud</td>
+<td>On-demand cloud resources</td>
+<td>High</td>
+<td>Variable</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>Depends on underlying infrastructure</td>
+<td>Application-level control</td>
+<td>Depends on infrastructure</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="part-5-docker-networking--container-dns">Part 5: Docker Networking &amp; Container DNS<a hidden class="anchor" aria-hidden="true" href="#part-5-docker-networking--container-dns">#</a></h1>
+<h2 id="9-why-use-container-names-instead-of-hardcoded-ip-addresses">9. Why Use Container Names Instead of Hardcoded IP Addresses?<a hidden class="anchor" aria-hidden="true" href="#9-why-use-container-names-instead-of-hardcoded-ip-addresses">#</a></h2>
+<p>In Docker, container IP addresses are dynamically assigned.</p>
+<p>For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>app-server-1 → 172.20.0.2
+</span></span><span style="display:flex;"><span>app-server-2 → 172.20.0.3
+</span></span><span style="display:flex;"><span>nginx-lb     → 172.20.0.4
+</span></span></code></pre></div><p>These IP addresses can change when containers are removed and recreated.</p>
+<p>Therefore, hardcoding container IP addresses inside <code>nginx.conf</code> is not a reliable approach.</p>
+<p>Instead, use container names:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Docker&rsquo;s built-in DNS resolves these names to their current container IP addresses on a user-defined bridge network.</p>
+<p><strong>Important:</strong> Nginx must be able to refresh DNS resolution when container IPs change. Depending on the Nginx configuration and version, a static upstream hostname can be resolved when Nginx loads its configuration. For dynamic updates, configure DNS resolution appropriately or reload Nginx after backend recreation.</p>
+<h2 id="10-why-create-a-custom-user-defined-bridge-network">10. Why Create a Custom User-Defined Bridge Network?<a hidden class="anchor" aria-hidden="true" href="#10-why-create-a-custom-user-defined-bridge-network">#</a></h2>
+<p>Instead of using Docker&rsquo;s default <code>bridge</code> network, we created:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker network create devops-network
+</span></span></code></pre></div><p>A user-defined bridge network provides several benefits.</p>
+<h3 id="1-automatic-dns-resolution">1. Automatic DNS Resolution<a hidden class="anchor" aria-hidden="true" href="#1-automatic-dns-resolution">#</a></h3>
+<p>Containers can communicate with each other using container names.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>app-server-1
+</span></span><span style="display:flex;"><span>app-server-2
+</span></span><span style="display:flex;"><span>nginx-lb
+</span></span></code></pre></div><p>The default Docker <code>bridge</code> network does not provide the same automatic container-name resolution.</p>
+<h3 id="2-network-isolation">2. Network Isolation<a hidden class="anchor" aria-hidden="true" href="#2-network-isolation">#</a></h3>
+<p>Only containers connected to the same network can communicate through that network.</p>
+<p>This prevents unrelated containers from automatically accessing the lab services.</p>
+<h3 id="3-dynamic-ip-assignment">3. Dynamic IP Assignment<a hidden class="anchor" aria-hidden="true" href="#3-dynamic-ip-assignment">#</a></h3>
+<p>Container IP addresses can change when containers are recreated.</p>
+<p>Using container names avoids the need to manually update IP addresses in Nginx configuration.</p>
+<h3 id="4-easy-service-communication">4. Easy Service Communication<a hidden class="anchor" aria-hidden="true" href="#4-easy-service-communication">#</a></h3>
+<p>Nginx can communicate directly with the application containers using their internal ports.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>             devops-network
+</span></span><span style="display:flex;"><span>       +-----------------------+
+</span></span><span style="display:flex;"><span>       |                       |
+</span></span><span style="display:flex;"><span>       |       nginx-lb        |
+</span></span><span style="display:flex;"><span>       |           |           |
+</span></span><span style="display:flex;"><span>       |     +-----+-----+     |
+</span></span><span style="display:flex;"><span>       |     |           |     |
+</span></span><span style="display:flex;"><span>       |     v           v     |
+</span></span><span style="display:flex;"><span>       | app-server-1  app-server-2
+</span></span><span style="display:flex;"><span>       |    :8080         :8080 |
+</span></span><span style="display:flex;"><span>       |                       |
+</span></span><span style="display:flex;"><span>       +-----------------------+
+</span></span></code></pre></div><h2 id="11-what-is-busybox-understanding-busybox136">11. What is BusyBox? Understanding <code>busybox:1.36</code><a hidden class="anchor" aria-hidden="true" href="#11-what-is-busybox-understanding-busybox136">#</a></h2>
+<p>BusyBox is an ultra-lightweight Linux utility package often called the <strong>Swiss Army Knife of Embedded Linux</strong>.</p>
+<p>It combines many common Unix utilities into a single small executable.</p>
+<p>Examples include:</p>
+<ul>
+<li><code>ls</code></li>
+<li><code>cp</code></li>
+<li><code>mv</code></li>
+<li><code>sh</code></li>
+<li><code>grep</code></li>
+<li><code>awk</code></li>
+<li><code>cat</code></li>
+<li><code>nslookup</code></li>
+</ul>
+<h3 id="breaking-down-busybox136">Breaking Down <code>busybox:1.36</code><a hidden class="anchor" aria-hidden="true" href="#breaking-down-busybox136">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>busybox:1.36
+</span></span><span style="display:flex;"><span>    |       |
+</span></span><span style="display:flex;"><span>    |       +---- Version Tag
+</span></span><span style="display:flex;"><span>    |
+</span></span><span style="display:flex;"><span>    +------------ Image Name
+</span></span></code></pre></div><p><strong><code>busybox</code></strong></p>
+<p>Specifies the official BusyBox Docker image available on Docker Hub.</p>
+<p><strong><code>:1.36</code></strong></p>
+<p>Specifies the image tag corresponding to BusyBox version 1.36 instead of using the potentially changing <code>latest</code> tag.</p>
+<p><strong>Why use BusyBox?</strong></p>
+<ul>
+<li>Very small image.</li>
+<li>Fast downloads.</li>
+<li>Useful networking utilities.</li>
+<li>Excellent for temporary debugging containers.</li>
+<li>Useful for lightweight scripts and init containers.</li>
+</ul>
+<h3 id="common-use-cases">Common Use Cases<a hidden class="anchor" aria-hidden="true" href="#common-use-cases">#</a></h3>
+<p><strong>1. Debugging and Testing</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -it --rm busybox:1.36 sh
+</span></span></code></pre></div><p>Starts a temporary interactive shell.</p>
+<p><strong>2. Network Troubleshooting</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run --rm <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --network devops-network <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  busybox:1.36 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  nslookup app-server-2
+</span></span></code></pre></div><p><strong>3. Lightweight Container Environments</strong></p>
+<p>BusyBox can be used as a base image for applications that need only a minimal runtime environment, provided their binary and required libraries are compatible.</p>
+<h3 id="important-limitations">Important Limitations<a hidden class="anchor" aria-hidden="true" href="#important-limitations">#</a></h3>
+<ul>
+<li>No built-in package manager like <code>apt</code> or <code>apk</code>.</li>
+<li>Commands are stripped-down versions of standard Linux utilities.</li>
+<li>Some advanced GNU command options may not be available.</li>
+<li>Not a complete replacement for Ubuntu or Debian.</li>
+</ul>
+<h2 id="12-understanding-the-docker-run-busybox-networking-command">12. Understanding the <code>docker run</code> BusyBox Networking Command<a hidden class="anchor" aria-hidden="true" href="#12-understanding-the-docker-run-busybox-networking-command">#</a></h2>
+<p>Command:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run --rm <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --network devops-network <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  busybox:1.36 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  nslookup app-server-2
+</span></span></code></pre></div><h3 id="step-by-step-breakdown">Step-by-Step Breakdown<a hidden class="anchor" aria-hidden="true" href="#step-by-step-breakdown">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker run</code></td>
+<td>Creates and starts a new container.</td>
+</tr>
+<tr>
+<td><code>--rm</code></td>
+<td>Automatically removes the container after the command finishes.</td>
+</tr>
+<tr>
+<td><code>--network devops-network</code></td>
+<td>Connects the temporary container to the custom Docker network.</td>
+</tr>
+<tr>
+<td><code>busybox:1.36</code></td>
+<td>Specifies the lightweight debugging image.</td>
+</tr>
+<tr>
+<td><code>nslookup app-server-2</code></td>
+<td>Queries DNS to resolve the container name.</td>
+</tr>
+<tr>
+<td><code>\</code></td>
+<td>Shell line-continuation character.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-happens-internally">What Happens Internally?<a hidden class="anchor" aria-hidden="true" href="#what-happens-internally">#</a></h3>
+<ol>
+<li>Docker creates a temporary BusyBox container.</li>
+<li>It attaches the container to <code>devops-network</code>.</li>
+<li>BusyBox executes <code>nslookup</code>.</li>
+<li>Docker&rsquo;s internal DNS resolves <code>app-server-2</code> to its container IP.</li>
+<li>The command prints the DNS result.</li>
+<li><code>--rm</code> automatically removes the temporary container.</li>
+</ol>
+<h3 id="why-is-this-pattern-useful">Why Is This Pattern Useful?<a hidden class="anchor" aria-hidden="true" href="#why-is-this-pattern-useful">#</a></h3>
+<p>Production containers are often intentionally minimal.</p>
+<p>They may not include tools such as:</p>
+<ul>
+<li><code>nslookup</code></li>
+<li><code>ping</code></li>
+<li><code>curl</code></li>
+<li><code>netstat</code></li>
+</ul>
+<p>Instead of installing debugging tools inside the application container, we can launch a temporary BusyBox container on the same network.</p>
+<p>This is a clean and non-invasive debugging technique.</p>
+<h2 id="13-what-is-nslookup">13. What is <code>nslookup</code>?<a hidden class="anchor" aria-hidden="true" href="#13-what-is-nslookup">#</a></h2>
+<p><code>nslookup</code> stands for <strong>Name Server Lookup</strong>.</p>
+<p>It is a command-line utility used to query DNS servers and retrieve domain-to-IP mappings.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nslookup app-server-2
+</span></span></code></pre></div><p>Possible output:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Server:    127.0.0.11
+</span></span><span style="display:flex;"><span>Address:   127.0.0.11:53
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Name:      app-server-2
+</span></span><span style="display:flex;"><span>Address:   172.20.0.3
+</span></span></code></pre></div><p>Here:</p>
+<ul>
+<li><code>127.0.0.11</code> is Docker&rsquo;s embedded DNS resolver inside the container.</li>
+<li><code>app-server-2</code> is the container hostname being queried.</li>
+<li><code>172.20.0.3</code> is the resolved container IP in this example.</li>
+</ul>
+<p><strong>Remember:</strong> DNS allows us to use names instead of remembering dynamically assigned IP addresses.</p>
+<hr>
+<h1 id="part-6-docker--nginx-reverse-proxy-architecture">Part 6: Docker + Nginx Reverse Proxy Architecture<a hidden class="anchor" aria-hidden="true" href="#part-6-docker--nginx-reverse-proxy-architecture">#</a></h1>
+<h2 id="14-why-remove--p-80818080-and--p-80828080-from-application-containers">14. Why Remove <code>-p 8081:8080</code> and <code>-p 8082:8080</code> from Application Containers?<a hidden class="anchor" aria-hidden="true" href="#14-why-remove--p-80818080-and--p-80828080-from-application-containers">#</a></h2>
+<p>In Phase 1, we ran application containers with host port mappings:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --name app-server-1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -p 8081:8080 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  devops-cpp-app:1.0
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --name app-server-2 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -p 8082:8080 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  devops-cpp-app:1.0
+</span></span></code></pre></div><p>This exposed both application containers directly to the Docker host.</p>
+<p>In Phase 2, we introduced Nginx as a reverse proxy and load balancer.</p>
+<p>Now Nginx acts as the single entry point.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                Client
+</span></span><span style="display:flex;"><span>                   |
+</span></span><span style="display:flex;"><span>                   v
+</span></span><span style="display:flex;"><span>              localhost:8080
+</span></span><span style="display:flex;"><span>                   |
+</span></span><span style="display:flex;"><span>                   v
+</span></span><span style="display:flex;"><span>                nginx-lb
+</span></span><span style="display:flex;"><span>                   |
+</span></span><span style="display:flex;"><span>          +--------+--------+
+</span></span><span style="display:flex;"><span>          |                 |
+</span></span><span style="display:flex;"><span>          v                 v
+</span></span><span style="display:flex;"><span>     app-server-1      app-server-2
+</span></span><span style="display:flex;"><span>        :8080              :8080
+</span></span></code></pre></div><p>We no longer need to publish application container ports to the host.</p>
+<p>The application containers can run with:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --name app-server-1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --network devops-network <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -e APP_SERVER_NAME<span style="color:#f92672">=</span>app-server-1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  devops-cpp-app:1.0
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --name app-server-2 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --network devops-network <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -e APP_SERVER_NAME<span style="color:#f92672">=</span>app-server-2 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  devops-cpp-app:1.0
+</span></span></code></pre></div><p>Nginx is published to the host:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>-p 8080:80
+</span></span></code></pre></div><h3 id="why-is-this-better">Why Is This Better?<a hidden class="anchor" aria-hidden="true" href="#why-is-this-better">#</a></h3>
+<ol>
+<li>Nginx becomes the single public entry point.</li>
+<li>Application containers are not directly exposed through host ports.</li>
+<li>Backend traffic stays inside the Docker network.</li>
+<li>Security and routing are centralized.</li>
+<li>Clients do not need to know which backend server handles their requests.</li>
+</ol>
+<p><strong>Important:</strong> Removing port publishing prevents direct host-port exposure, but it does not mean the containers are completely inaccessible from the host or other privileged Docker-connected environments.</p>
+<h2 id="15-why-does-nginx-use-app-server-18080-instead-of-localhost8081">15. Why Does Nginx Use <code>app-server-1:8080</code> Instead of <code>localhost:8081</code>?<a hidden class="anchor" aria-hidden="true" href="#15-why-does-nginx-use-app-server-18080-instead-of-localhost8081">#</a></h2>
+<p>This is one of the most important Docker networking concepts.</p>
+<p>Inside a container:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>localhost = 127.0.0.1
+</span></span></code></pre></div><p>It always refers to the same container&rsquo;s own network namespace.</p>
+<p>Therefore, inside <code>nginx-lb</code>:</p>
+<ul>
+<li><code>localhost</code> refers to Nginx itself.</li>
+<li><code>app-server-1</code> refers to the first application container.</li>
+<li><code>app-server-2</code> refers to the second application container.</li>
+</ul>
+<p>Since all containers are connected to <code>devops-network</code>, Docker DNS resolves the application container names.</p>
+<p>Correct Nginx configuration:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Incorrect approach:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> localhost:<span style="color:#ae81ff">8081</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> localhost:<span style="color:#ae81ff">8082</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>The latter would attempt to reach ports on the Nginx container itself.</p>
+<h3 id="remember">Remember<a hidden class="anchor" aria-hidden="true" href="#remember">#</a></h3>
+<ul>
+<li>Host port: Used to access published container services from outside the container network.</li>
+<li>Container port: Used for communication with the application inside its container.</li>
+<li>Container name: Used to identify another container through Docker DNS.</li>
+</ul>
+<hr>
+<h1 id="part-7-nginx-configuration--load-balancing">Part 7: Nginx Configuration &amp; Load Balancing<a hidden class="anchor" aria-hidden="true" href="#part-7-nginx-configuration--load-balancing">#</a></h1>
+<h2 id="16-what-do-upstream-proxy_pass-and-proxy_set_header-do">16. What Do <code>upstream</code>, <code>proxy_pass</code>, and <code>proxy_set_header</code> Do?<a hidden class="anchor" aria-hidden="true" href="#16-what-do-upstream-proxy_pass-and-proxy_set_header-do">#</a></h2>
+<p>These are important directives inside <code>nginx.conf</code>.</p>
+<h3 id="a-upstream">A. <code>upstream</code><a hidden class="anchor" aria-hidden="true" href="#a-upstream">#</a></h3>
+<p>The <code>upstream</code> directive defines a group of backend application servers.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Here:</p>
+<ul>
+<li><code>app_backend</code> is the upstream group name.</li>
+<li><code>app-server-1:8080</code> is the first backend.</li>
+<li><code>app-server-2:8080</code> is the second backend.</li>
+</ul>
+<p>By default, Nginx distributes requests using Round Robin.</p>
+<h3 id="b-proxy_pass">B. <code>proxy_pass</code><a hidden class="anchor" aria-hidden="true" href="#b-proxy_pass">#</a></h3>
+<p>The <code>proxy_pass</code> directive forwards client requests to the specified backend or upstream group.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">location</span> <span style="color:#e6db74">/</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">proxy_pass</span> <span style="color:#e6db74">http://app_backend</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>When a client sends a request to Nginx, it forwards the request to one of the servers in <code>app_backend</code>.</p>
+<h3 id="c-proxy_set_header">C. <code>proxy_set_header</code><a hidden class="anchor" aria-hidden="true" href="#c-proxy_set_header">#</a></h3>
+<p>When Nginx forwards a request, the backend may otherwise see Nginx&rsquo;s connection as the immediate source.</p>
+<p>The <code>proxy_set_header</code> directives preserve important original request metadata.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">location</span> <span style="color:#e6db74">/</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">proxy_pass</span> <span style="color:#e6db74">http://app_backend</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">Host</span> $host;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Real-IP</span> $remote_addr;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Forwarded-For</span> $proxy_add_x_forwarded_for;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Forwarded-Proto</span> $scheme;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Host</code></td>
+<td>Preserves the original requested hostname.</td>
+</tr>
+<tr>
+<td><code>X-Real-IP</code></td>
+<td>Passes the client&rsquo;s IP address to the backend.</td>
+</tr>
+<tr>
+<td><code>X-Forwarded-For</code></td>
+<td>Maintains the forwarded client IP chain.</td>
+</tr>
+<tr>
+<td><code>X-Forwarded-Proto</code></td>
+<td>Indicates whether the original client request used HTTP or HTTPS.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="complete-nginx-configuration-example">Complete Nginx Configuration Example<a hidden class="anchor" aria-hidden="true" href="#complete-nginx-configuration-example">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">events</span> {}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">http</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">listen</span> <span style="color:#ae81ff">80</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">location</span> <span style="color:#e6db74">/</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">proxy_pass</span> <span style="color:#e6db74">http://app_backend</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">Host</span> $host;
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Real-IP</span> $remote_addr;
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Forwarded-For</span> $proxy_add_x_forwarded_for;
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">proxy_set_header</span> <span style="color:#e6db74">X-Forwarded-Proto</span> $scheme;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="17-what-does--v-pwdnginxconfetcnginxnginxconfro-do">17. What Does <code>-v &quot;$PWD/nginx.conf:/etc/nginx/nginx.conf:ro&quot;</code> Do?<a hidden class="anchor" aria-hidden="true" href="#17-what-does--v-pwdnginxconfetcnginxnginxconfro-do">#</a></h2>
+<p>Command:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --name nginx-lb <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --network devops-network <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -p 8080:80 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -v <span style="color:#e6db74">&#34;</span>$PWD<span style="color:#e6db74">/nginx.conf:/etc/nginx/nginx.conf:ro&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  nginx:latest
+</span></span></code></pre></div><p>This uses a Docker bind mount.</p>
+<h3 id="breakdown">Breakdown<a hidden class="anchor" aria-hidden="true" href="#breakdown">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-v</code></td>
+<td>Creates a mount between the host and container.</td>
+</tr>
+<tr>
+<td><code>$PWD</code></td>
+<td>Current working directory on the host.</td>
+</tr>
+<tr>
+<td><code>nginx.conf</code></td>
+<td>Configuration file on the host.</td>
+</tr>
+<tr>
+<td><code>/etc/nginx/nginx.conf</code></td>
+<td>Destination path inside the container.</td>
+</tr>
+<tr>
+<td><code>:ro</code></td>
+<td>Mounts the file as read-only.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-use-a-bind-mount">Why Use a Bind Mount?<a hidden class="anchor" aria-hidden="true" href="#why-use-a-bind-mount">#</a></h3>
+<ol>
+<li>Keeps configuration files on the host.</li>
+<li>Allows editing Nginx configuration without rebuilding an image.</li>
+<li>Makes configuration reusable.</li>
+<li>Read-only mounting prevents the container from modifying the mounted configuration file.</li>
+</ol>
+<p><strong>Important:</strong> Updating the host configuration file does not automatically reload Nginx. You must reload or restart Nginx to apply the changes.</p>
+<hr>
+<h1 id="part-8-load-balancing-concepts">Part 8: Load Balancing Concepts<a hidden class="anchor" aria-hidden="true" href="#part-8-load-balancing-concepts">#</a></h1>
+<h2 id="18-why-do-we-need-a-load-balancer">18. Why Do We Need a Load Balancer?<a hidden class="anchor" aria-hidden="true" href="#18-why-do-we-need-a-load-balancer">#</a></h2>
+<p>Imagine your application receives 10,000 requests.</p>
+<p>If only one application server handles all requests:</p>
+<ul>
+<li>CPU usage may increase significantly.</li>
+<li>Memory consumption may increase.</li>
+<li>Response times may become slower.</li>
+<li>The application may become unavailable under heavy traffic.</li>
+</ul>
+<p>Instead, we can run multiple application server instances and distribute incoming requests.</p>
+<h3 id="without-load-balancing">Without Load Balancing<a hidden class="anchor" aria-hidden="true" href="#without-load-balancing">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>          10,000 Requests
+</span></span><span style="display:flex;"><span>                 |
+</span></span><span style="display:flex;"><span>                 v
+</span></span><span style="display:flex;"><span>           App Server 1
+</span></span><span style="display:flex;"><span>                 |
+</span></span><span style="display:flex;"><span>                 v
+</span></span><span style="display:flex;"><span>           Overloaded
+</span></span></code></pre></div><h3 id="with-load-balancing">With Load Balancing<a hidden class="anchor" aria-hidden="true" href="#with-load-balancing">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>             Clients
+</span></span><span style="display:flex;"><span>                |
+</span></span><span style="display:flex;"><span>                v
+</span></span><span style="display:flex;"><span>          Nginx Load Balancer
+</span></span><span style="display:flex;"><span>                |
+</span></span><span style="display:flex;"><span>         +------+------+
+</span></span><span style="display:flex;"><span>         |             |
+</span></span><span style="display:flex;"><span>         v             v
+</span></span><span style="display:flex;"><span>    App Server 1  App Server 2
+</span></span><span style="display:flex;"><span>         |             |
+</span></span><span style="display:flex;"><span>         +------+------+
+</span></span><span style="display:flex;"><span>                |
+</span></span><span style="display:flex;"><span>                v
+</span></span><span style="display:flex;"><span>          Shared Workload
+</span></span></code></pre></div><h3 id="benefits">Benefits<a hidden class="anchor" aria-hidden="true" href="#benefits">#</a></h3>
+<ol>
+<li>Distributes traffic across multiple application instances.</li>
+<li>Prevents a single backend from handling all requests.</li>
+<li>Supports horizontal scaling.</li>
+<li>Provides a single entry point for clients.</li>
+<li>Allows backend servers to be added or removed without changing the client URL.</li>
+<li>Can improve availability when properly configured with failure handling and health monitoring.</li>
+</ol>
+<h3 id="horizontal-vs-vertical-scaling">Horizontal vs Vertical Scaling<a hidden class="anchor" aria-hidden="true" href="#horizontal-vs-vertical-scaling">#</a></h3>
+<p><strong>Vertical Scaling:</strong></p>
+<p>Increase the resources of an existing server.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>2 CPU / 4 GB RAM
+</span></span><span style="display:flex;"><span>       |
+</span></span><span style="display:flex;"><span>       v
+</span></span><span style="display:flex;"><span>8 CPU / 16 GB RAM
+</span></span></code></pre></div><p><strong>Horizontal Scaling:</strong></p>
+<p>Add more application server instances.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>       App Server 1
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>       App Server 2
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>            v
+</span></span><span style="display:flex;"><span>       App Server 3
+</span></span></code></pre></div><p>Nginx can distribute incoming requests across these instances.</p>
+<h2 id="19-different-nginx-load-balancing-methods">19. Different Nginx Load-Balancing Methods<a hidden class="anchor" aria-hidden="true" href="#19-different-nginx-load-balancing-methods">#</a></h2>
+<p>Nginx open-source supports multiple upstream load-balancing methods.</p>
+<h3 id="load-balancing-comparison">Load-Balancing Comparison<a hidden class="anchor" aria-hidden="true" href="#load-balancing-comparison">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Directive</th>
+<th>How It Works</th>
+<th>Best Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round Robin</td>
+<td>Default</td>
+<td>Distributes requests sequentially across servers.</td>
+<td>Similar servers with uniform workloads.</td>
+</tr>
+<tr>
+<td>Weighted</td>
+<td><code>weight=N</code></td>
+<td>Gives higher-weighted servers proportionally more requests.</td>
+<td>Servers with different CPU/RAM capacities.</td>
+</tr>
+<tr>
+<td>Least Connections</td>
+<td><code>least_conn;</code></td>
+<td>Selects the server with the fewest active connections, considering weights.</td>
+<td>Requests with different processing times.</td>
+</tr>
+<tr>
+<td>IP Hash</td>
+<td><code>ip_hash;</code></td>
+<td>Uses the client&rsquo;s IP address to select a backend consistently.</td>
+<td>Basic session persistence.</td>
+</tr>
+<tr>
+<td>Generic Hash</td>
+<td><code>hash $key;</code></td>
+<td>Uses a custom key to select a backend.</td>
+<td>Consistent routing and cache affinity.</td>
+</tr>
+<tr>
+<td>Random</td>
+<td><code>random;</code></td>
+<td>Selects a server randomly.</td>
+<td>Distributed traffic environments.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important:</strong> Weighted routing is a server parameter, not a separate load-balancing algorithm. It can be combined with supported methods.</p>
+<h3 id="a-round-robin-default">A. Round Robin (Default)<a hidden class="anchor" aria-hidden="true" href="#a-round-robin-default">#</a></h3>
+<p>Round Robin distributes requests sequentially.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Request distribution:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Request 1 → app-server-1
+</span></span><span style="display:flex;"><span>Request 2 → app-server-2
+</span></span><span style="display:flex;"><span>Request 3 → app-server-1
+</span></span><span style="display:flex;"><span>Request 4 → app-server-2
+</span></span></code></pre></div><p>No additional directive is required.</p>
+<h3 id="b-weighted-load-balancing">B. Weighted Load Balancing<a hidden class="anchor" aria-hidden="true" href="#b-weighted-load-balancing">#</a></h3>
+<p>Weighted load balancing sends proportionally more requests to servers with higher weights.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span> <span style="color:#e6db74">weight=3</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span> <span style="color:#e6db74">weight=1</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Expected distribution over many requests:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>app-server-1 → Approximately 75%
+</span></span><span style="display:flex;"><span>app-server-2 → Approximately 25%
+</span></span></code></pre></div><p>Useful when one backend has more CPU, RAM, or processing capacity than another.</p>
+<h3 id="c-least-connections">C. Least Connections<a hidden class="anchor" aria-hidden="true" href="#c-least-connections">#</a></h3>
+<p>The <code>least_conn</code> directive selects the backend with the fewest active connections, taking server weights into account.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">least_conn</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Useful when requests take different amounts of time to complete.</p>
+<p>For example, one request may finish in 100 ms while another takes 10 seconds.</p>
+<p>Least Connections can help prevent one server from accumulating too many long-running requests.</p>
+<h3 id="d-ip-hash">D. IP Hash<a hidden class="anchor" aria-hidden="true" href="#d-ip-hash">#</a></h3>
+<p>The <code>ip_hash</code> directive uses the client&rsquo;s IP address to select a backend.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ip_hash</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>A returning client will generally be directed to the same backend while the server membership remains unchanged.</p>
+<p><strong>Use Case:</strong></p>
+<p>Basic session persistence when application sessions are stored locally on a backend.</p>
+<p><strong>Limitation:</strong></p>
+<p>If multiple clients share the same public IP (for example, behind a corporate NAT), they may be directed to the same backend.</p>
+<p>IP Hash is not a replacement for shared session storage.</p>
+<h3 id="e-generic-hash">E. Generic Hash<a hidden class="anchor" aria-hidden="true" href="#e-generic-hash">#</a></h3>
+<p>Generic Hash allows you to choose a custom variable as the routing key.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">hash</span> $request_uri <span style="color:#e6db74">consistent</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Here:</p>
+<ul>
+<li><code>$request_uri</code> is the routing key.</li>
+<li>Requests with the same URI generally map to the same backend.</li>
+<li><code>consistent</code> minimizes remapping when servers are added or removed.</li>
+</ul>
+<p><strong>Use Case:</strong></p>
+<p>Improving cache locality by directing identical URLs to the same backend.</p>
+<p>You can also use other variables, such as a suitable cookie or request parameter, depending on the application.</p>
+<h3 id="f-random-load-balancing">F. Random Load Balancing<a hidden class="anchor" aria-hidden="true" href="#f-random-load-balancing">#</a></h3>
+<p>The <code>random</code> directive selects a backend randomly.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">random</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>You can also combine random selection with Least Connections:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">upstream</span> <span style="color:#e6db74">app_backend</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">random</span> <span style="color:#e6db74">two</span> <span style="color:#e6db74">least_conn</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-1:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span> app-server-2:<span style="color:#ae81ff">8080</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>This selects two servers randomly and sends the request to the one with fewer active connections.</p>
+<h3 id="quick-revision">Quick Revision<a hidden class="anchor" aria-hidden="true" href="#quick-revision">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Round Robin       → Sequential distribution
+</span></span><span style="display:flex;"><span>Weighted          → Based on server capacity
+</span></span><span style="display:flex;"><span>Least Connections → Fewest active connections
+</span></span><span style="display:flex;"><span>IP Hash           → Based on client IP
+</span></span><span style="display:flex;"><span>Generic Hash      → Based on custom key
+</span></span><span style="display:flex;"><span>Random            → Random server selection
+</span></span></code></pre></div><p><strong>Important:</strong> These are request distribution strategies, not guarantees of application availability. Open-source Nginx primarily uses passive upstream failure handling; active health checks are available through additional modules or commercial Nginx features.</p>
+<hr>
+<h1 id="part-9-stateless-vs-stateful-applications">Part 9: Stateless vs Stateful Applications<a hidden class="anchor" aria-hidden="true" href="#part-9-stateless-vs-stateful-applications">#</a></h1>
+<h2 id="20-what-is-the-difference-between-stateless-and-stateful-applications">20. What is the Difference Between Stateless and Stateful Applications?<a hidden class="anchor" aria-hidden="true" href="#20-what-is-the-difference-between-stateless-and-stateful-applications">#</a></h2>
+<p>This is important when running multiple application containers behind a load balancer.</p>
+<h3 id="stateless-application">Stateless Application<a hidden class="anchor" aria-hidden="true" href="#stateless-application">#</a></h3>
+<p>A stateless application does not maintain per-user session state in its own local memory or local disk between requests.</p>
+<p>Each request carries the information needed to process it, or the required state is stored in an external service.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>          Nginx
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>      +-----+-----+
+</span></span><span style="display:flex;"><span>      |           |
+</span></span><span style="display:flex;"><span>      v           v
+</span></span><span style="display:flex;"><span>   Server 1    Server 2
+</span></span><span style="display:flex;"><span>      |           |
+</span></span><span style="display:flex;"><span>      +-----+-----+
+</span></span><span style="display:flex;"><span>            |
+</span></span><span style="display:flex;"><span>       Any server
+</span></span><span style="display:flex;"><span>       can process
+</span></span><span style="display:flex;"><span>       the request
+</span></span></code></pre></div><p><strong>Characteristics:</strong></p>
+<ul>
+<li>Any healthy replica can process a request.</li>
+<li>Easy to scale horizontally.</li>
+<li>No dependency on a particular application instance for local session state.</li>
+<li>Works well with Round Robin and Least Connections.</li>
+</ul>
+<h3 id="stateful-application">Stateful Application<a hidden class="anchor" aria-hidden="true" href="#stateful-application">#</a></h3>
+<p>A stateful application maintains ongoing context or session data associated with a particular server instance or persistent storage.</p>
+<p>Examples:</p>
+<ul>
+<li>In-memory user sessions stored on one server.</li>
+<li>User uploads stored only on one container&rsquo;s filesystem.</li>
+<li>Application state stored in local memory.</li>
+</ul>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>Requests may depend on previous requests.</li>
+<li>A particular server may need to handle subsequent requests.</li>
+<li>Scaling can be more complicated.</li>
+<li>Losing an instance can result in lost local state.</li>
+</ul>
+<h3 id="how-to-identify-whether-an-application-is-stateless-or-stateful">How to Identify Whether an Application Is Stateless or Stateful?<a hidden class="anchor" aria-hidden="true" href="#how-to-identify-whether-an-application-is-stateless-or-stateful">#</a></h3>
+<p>Ask these questions:</p>
+<ol>
+<li>Does the application store user sessions in local memory?</li>
+<li>Does it save uploaded files only inside the container?</li>
+<li>Does it depend on data available only on one server?</li>
+<li>Can another application instance process the same user&rsquo;s next request?</li>
+</ol>
+<p>If another instance can process the next request without losing required context, the application is generally stateless from the application-server perspective.</p>
+<h3 id="how-to-make-stateful-applications-easier-to-scale">How to Make Stateful Applications Easier to Scale?<a hidden class="anchor" aria-hidden="true" href="#how-to-make-stateful-applications-easier-to-scale">#</a></h3>
+<p>Move shared state into external services.</p>
+<p>Examples:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Recommended Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User sessions</td>
+<td>Redis or shared session database</td>
+</tr>
+<tr>
+<td>Application records</td>
+<td>PostgreSQL or MySQL</td>
+</tr>
+<tr>
+<td>Uploaded files</td>
+<td>Object storage or shared storage</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Redis or Memcached</td>
+</tr>
+</tbody>
+</table>
+<p>This allows multiple application replicas to access the same state.</p>
+<hr>
+<h1 id="part-10-capacity-planning--monitoring">Part 10: Capacity Planning &amp; Monitoring<a hidden class="anchor" aria-hidden="true" href="#part-10-capacity-planning--monitoring">#</a></h1>
+<h2 id="21-what-is-capacity-planning">21. What is Capacity Planning?<a hidden class="anchor" aria-hidden="true" href="#21-what-is-capacity-planning">#</a></h2>
+<p>Capacity Planning means estimating how much infrastructure your application needs to handle current and future workloads.</p>
+<p>It includes estimating:</p>
+<ul>
+<li>CPU requirements.</li>
+<li>RAM requirements.</li>
+<li>Disk storage.</li>
+<li>Network bandwidth.</li>
+<li>Number of application instances.</li>
+<li>Expected request volume.</li>
+</ul>
+<h3 id="example">Example<a hidden class="anchor" aria-hidden="true" href="#example">#</a></h3>
+<p>Imagine our lab has:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>WSL2 Environment:
+</span></span><span style="display:flex;"><span>CPU  : 12 CPUs
+</span></span><span style="display:flex;"><span>RAM  : Approximately 7.4 GiB
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Application:
+</span></span><span style="display:flex;"><span>app-server-1
+</span></span><span style="display:flex;"><span>app-server-2
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Reverse Proxy:
+</span></span><span style="display:flex;"><span>nginx-lb
+</span></span></code></pre></div><p>Choosing <code>-j2</code> during C++ compilation and running two application containers behind Nginx is a small-scale example of capacity planning.</p>
+<p>For a production system, we would also measure real resource consumption, request rates, and response latency before deciding capacity.</p>
+<h2 id="22-what-is-monitoring">22. What is Monitoring?<a hidden class="anchor" aria-hidden="true" href="#22-what-is-monitoring">#</a></h2>
+<p>Monitoring means continuously collecting and observing information about running applications and infrastructure.</p>
+<p>The goal is to understand whether the system is healthy, slow, overloaded, or failing.</p>
+<h3 id="what-should-we-monitor">What Should We Monitor?<a hidden class="anchor" aria-hidden="true" href="#what-should-we-monitor">#</a></h3>
+<p><strong>1. Infrastructure Metrics</strong></p>
+<ul>
+<li>CPU usage.</li>
+<li>Memory usage.</li>
+<li>Disk usage.</li>
+<li>Network bandwidth.</li>
+</ul>
+<p><strong>2. Application Metrics</strong></p>
+<ul>
+<li>Request rate.</li>
+<li>Response latency.</li>
+<li>Error rate.</li>
+<li>HTTP 4xx responses.</li>
+<li>HTTP 5xx responses.</li>
+</ul>
+<p><strong>3. Logs</strong></p>
+<ul>
+<li>Nginx access logs.</li>
+<li>Nginx error logs.</li>
+<li>C++ application logs.</li>
+<li>Docker container logs.</li>
+</ul>
+<h3 id="monitoring-tools">Monitoring Tools<a hidden class="anchor" aria-hidden="true" href="#monitoring-tools">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prometheus</td>
+<td>Collects and stores metrics.</td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>Visualizes metrics using dashboards.</td>
+</tr>
+<tr>
+<td>Node Exporter</td>
+<td>Exposes Linux system metrics.</td>
+</tr>
+<tr>
+<td>cAdvisor</td>
+<td>Collects container resource metrics.</td>
+</tr>
+<tr>
+<td>Loki</td>
+<td>Aggregates and stores logs.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remember:</strong></p>
+<p>Capacity Planning helps determine how much infrastructure is required, while Monitoring tells us how the existing infrastructure is performing.</p>
+<hr>
+<h1 id="part-11-nginx-troubleshooting--practical-commands">Part 11: Nginx Troubleshooting &amp; Practical Commands<a hidden class="anchor" aria-hidden="true" href="#part-11-nginx-troubleshooting--practical-commands">#</a></h1>
+<h2 id="23-what-does-docker-exec-nginx-lb-nginx--t-mean">23. What Does <code>docker exec nginx-lb nginx -t</code> Mean?<a hidden class="anchor" aria-hidden="true" href="#23-what-does-docker-exec-nginx-lb-nginx--t-mean">#</a></h2>
+<p>Command:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker exec nginx-lb nginx -t
+</span></span></code></pre></div><p>In this command, <code>-t</code> is an <strong>Nginx flag, not a Docker flag</strong>.</p>
+<p>It tests the Nginx configuration for syntax errors.</p>
+<h3 id="command-breakdown">Command Breakdown<a hidden class="anchor" aria-hidden="true" href="#command-breakdown">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker exec</code></td>
+<td>Executes a command inside an existing running container.</td>
+</tr>
+<tr>
+<td><code>nginx-lb</code></td>
+<td>Name of the running Nginx container.</td>
+</tr>
+<tr>
+<td><code>nginx</code></td>
+<td>Nginx executable inside the container.</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td>Tests the Nginx configuration.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-does-nginx-check">What Does Nginx Check?<a hidden class="anchor" aria-hidden="true" href="#what-does-nginx-check">#</a></h3>
+<ul>
+<li>Syntax errors.</li>
+<li>Invalid directives.</li>
+<li>Missing configuration files.</li>
+<li>Invalid configuration structure.</li>
+<li>Problems in included configuration files.</li>
+</ul>
+<p>Example output:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+</span></span><span style="display:flex;"><span>nginx: configuration file /etc/nginx/nginx.conf test is successful
+</span></span></code></pre></div><h3 id="why-is-this-useful">Why Is This Useful?<a hidden class="anchor" aria-hidden="true" href="#why-is-this-useful">#</a></h3>
+<p>Before reloading Nginx, we should validate the configuration.</p>
+<p>If the syntax is incorrect, Nginx will report the error instead of applying the invalid configuration.</p>
+<h3 id="test-and-reload-nginx">Test and Reload Nginx<a hidden class="anchor" aria-hidden="true" href="#test-and-reload-nginx">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker exec nginx-lb nginx -t
+</span></span></code></pre></div><p>If successful:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker exec nginx-lb nginx -s reload
+</span></span></code></pre></div><p>The reload command applies the updated configuration without requiring a full container restart.</p>
+<h2 id="24-troubleshooting-exercises">24. Troubleshooting Exercises<a hidden class="anchor" aria-hidden="true" href="#24-troubleshooting-exercises">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container not running</td>
+<td><code>docker ps -a</code></td>
+<td>Check container status.</td>
+</tr>
+<tr>
+<td>Nginx errors</td>
+<td><code>docker logs nginx-lb</code></td>
+<td>Inspect Nginx logs.</td>
+</tr>
+<tr>
+<td>Application errors</td>
+<td><code>docker logs app-server-1</code></td>
+<td>Inspect application logs.</td>
+</tr>
+<tr>
+<td>Nginx syntax error</td>
+<td><code>docker exec nginx-lb nginx -t</code></td>
+<td>Validate Nginx configuration.</td>
+</tr>
+<tr>
+<td>Network details</td>
+<td><code>docker network inspect devops-network</code></td>
+<td>Inspect Docker network configuration.</td>
+</tr>
+<tr>
+<td>DNS resolution</td>
+<td><code>docker run --rm --network devops-network busybox:1.36 nslookup app-server-2</code></td>
+<td>Check container DNS resolution.</td>
+</tr>
+<tr>
+<td>Restart Nginx</td>
+<td><code>docker restart nginx-lb</code></td>
+<td>Restart the Nginx container.</td>
+</tr>
+<tr>
+<td>Reload Nginx</td>
+<td><code>docker exec nginx-lb nginx -s reload</code></td>
+<td>Apply updated Nginx configuration.</td>
+</tr>
+<tr>
+<td>Inspect container</td>
+<td><code>docker inspect nginx-lb</code></td>
+<td>Inspect container details.</td>
+</tr>
+<tr>
+<td>Check running containers</td>
+<td><code>docker ps</code></td>
+<td>List active containers.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommended-troubleshooting-sequence">Recommended Troubleshooting Sequence<a hidden class="anchor" aria-hidden="true" href="#recommended-troubleshooting-sequence">#</a></h3>
+<p>When the application is not accessible:</p>
+<p><strong>Step 1: Check containers</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker ps -a
+</span></span></code></pre></div><p><strong>Step 2: Check application logs</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker logs app-server-1
+</span></span><span style="display:flex;"><span>docker logs app-server-2
+</span></span></code></pre></div><p><strong>Step 3: Check Nginx logs</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker logs nginx-lb
+</span></span></code></pre></div><p><strong>Step 4: Validate Nginx configuration</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker exec nginx-lb nginx -t
+</span></span></code></pre></div><p><strong>Step 5: Inspect Docker networking</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker network inspect devops-network
+</span></span></code></pre></div><p><strong>Step 6: Test DNS resolution</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run --rm <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --network devops-network <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  busybox:1.36 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  nslookup app-server-1
+</span></span></code></pre></div><p><strong>Step 7: Test application connectivity</strong></p>
+<p>If the application exposes an HTTP health endpoint:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run --rm <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --network devops-network <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  busybox:1.36 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  wget -qO- http://app-server-1:8080/health
+</span></span></code></pre></div><p><strong>Step 8: Test through Nginx</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl http://localhost:8080/health
+</span></span></code></pre></div><p>This sequence helps isolate whether the problem is related to the application, Docker DNS, networking, or Nginx routing.</p>
+<hr>
+<h1 id="part-12-key-takeaways">Part 12: Key Takeaways<a hidden class="anchor" aria-hidden="true" href="#part-12-key-takeaways">#</a></h1>
+<p>Today&rsquo;s learning covered the following major DevOps concepts:</p>
+<h3 id="1-web-servers">1. Web Servers<a hidden class="anchor" aria-hidden="true" href="#1-web-servers">#</a></h3>
+<ul>
+<li>Nginx vs Apache.</li>
+<li>Event-driven vs process/thread-based architectures.</li>
+<li>When to choose Nginx or Apache.</li>
+</ul>
+<h3 id="2-proxy-architecture">2. Proxy Architecture<a hidden class="anchor" aria-hidden="true" href="#2-proxy-architecture">#</a></h3>
+<ul>
+<li>Forward proxy vs reverse proxy.</li>
+<li>Layer 4 vs Layer 7 load balancing.</li>
+<li>Reverse proxy use cases.</li>
+</ul>
+<h3 id="3-networking-fundamentals">3. Networking Fundamentals<a hidden class="anchor" aria-hidden="true" href="#3-networking-fundamentals">#</a></h3>
+<ul>
+<li>OSI 7-layer model.</li>
+<li>TCP vs UDP.</li>
+<li>IP addresses, ports, MAC addresses, and DNS.</li>
+<li>Troubleshooting using OSI layers.</li>
+</ul>
+<h3 id="4-hosting-infrastructure">4. Hosting Infrastructure<a hidden class="anchor" aria-hidden="true" href="#4-hosting-infrastructure">#</a></h3>
+<ul>
+<li>Shared hosting.</li>
+<li>VPS.</li>
+<li>Dedicated servers.</li>
+<li>Cloud hosting.</li>
+<li>Container-based hosting.</li>
+</ul>
+<h3 id="5-docker-networking">5. Docker Networking<a hidden class="anchor" aria-hidden="true" href="#5-docker-networking">#</a></h3>
+<ul>
+<li>Custom bridge networks.</li>
+<li>Docker embedded DNS.</li>
+<li>Dynamic container IP addresses.</li>
+<li>Container-name-based communication.</li>
+<li>BusyBox for temporary network debugging.</li>
+<li><code>nslookup</code> for DNS troubleshooting.</li>
+</ul>
+<h3 id="6-nginx--load-balancing">6. Nginx &amp; Load Balancing<a hidden class="anchor" aria-hidden="true" href="#6-nginx--load-balancing">#</a></h3>
+<ul>
+<li><code>upstream</code>.</li>
+<li><code>proxy_pass</code>.</li>
+<li><code>proxy_set_header</code>.</li>
+<li>Reverse proxy architecture.</li>
+<li>Round Robin, Weighted, Least Connections, IP Hash, Generic Hash, and Random.</li>
+</ul>
+<h3 id="7-application-architecture">7. Application Architecture<a hidden class="anchor" aria-hidden="true" href="#7-application-architecture">#</a></h3>
+<ul>
+<li>Stateless vs Stateful applications.</li>
+<li>Horizontal vs Vertical scaling.</li>
+<li>Capacity Planning.</li>
+<li>Monitoring.</li>
+</ul>
+<h3 id="8-troubleshooting">8. Troubleshooting<a hidden class="anchor" aria-hidden="true" href="#8-troubleshooting">#</a></h3>
+<ul>
+<li>Nginx configuration validation.</li>
+<li>Docker logs.</li>
+<li>Docker network inspection.</li>
+<li>DNS resolution testing.</li>
+<li>Backend connectivity testing.</li>
+</ul>
+<hr>
+<h1 id="next-learning-focus">Next Learning Focus<a hidden class="anchor" aria-hidden="true" href="#next-learning-focus">#</a></h1>
+<p>&hellip;?</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/nginx/">nginx</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/apache/">apache</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/reverse-proxy/">reverse-proxy</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/load-balancing/">load-balancing</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/osi-model/">osi-model</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/docker/">docker</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/docker-networking/">docker-networking</a></li>
+      <li><a href="https://Cyber-Aju.github.io/Blog/tags/devops/">devops</a></li>
+    </ul>
+
+<div class="share-buttons">
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 13/12 on x"
+        href="https://x.com/intent/tweet/?text=Learnings%20of%20the%20Day%2013%2f12&amp;url=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day02_131226%2f&amp;hashtags=nginx%2capache%2creverse-proxy%2cload-balancing%2cosi-model%2cdocker%2cdocker-networking%2cdevops">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M512 62.554 L 512 449.446 C 512 483.97 483.97 512 449.446 512 L 62.554 512 C 28.03 512 0 483.97 0 449.446 L 0 62.554 C 0 28.03 28.029 0 62.554 0 L 449.446 0 C 483.971 0 512 28.03 512 62.554 Z M 269.951 190.75 L 182.567 75.216 L 56 75.216 L 207.216 272.95 L 63.9 436.783 L 125.266 436.783 L 235.9 310.383 L 332.567 436.783 L 456 436.783 L 298.367 228.367 L 432.367 75.216 L 371.033 75.216 Z M 127.633 110 L 164.101 110 L 383.481 400.065 L 349.5 400.065 Z"/>
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 13/12 on linkedin"
+        href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day02_131226%2f&amp;title=Learnings%20of%20the%20Day%2013%2f12&amp;summary=Learnings%20of%20the%20Day%2013%2f12&amp;source=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day02_131226%2f">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 13/12 on reddit"
+        href="https://reddit.com/submit?url=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day02_131226%2f&title=Learnings%20of%20the%20Day%2013%2f12">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-3.446,265.638c0,-22.964 -18.616,-41.58 -41.58,-41.58c-11.211,0 -21.361,4.457 -28.841,11.666c-28.424,-20.508 -67.586,-33.757 -111.204,-35.278l18.941,-89.121l61.884,13.157c0.756,15.734 13.642,28.29 29.56,28.29c16.407,0 29.706,-13.299 29.706,-29.701c0,-16.403 -13.299,-29.702 -29.706,-29.702c-11.666,0 -21.657,6.792 -26.515,16.578l-69.105,-14.69c-1.922,-0.418 -3.939,-0.042 -5.585,1.036c-1.658,1.073 -2.811,2.761 -3.224,4.686l-21.152,99.438c-44.258,1.228 -84.046,14.494 -112.837,35.232c-7.468,-7.164 -17.589,-11.591 -28.757,-11.591c-22.965,0 -41.585,18.616 -41.585,41.58c0,16.896 10.095,31.41 24.568,37.918c-0.639,4.135 -0.99,8.328 -0.99,12.576c0,63.977 74.469,115.836 166.33,115.836c91.861,0 166.334,-51.859 166.334,-115.836c0,-4.218 -0.347,-8.387 -0.977,-12.493c14.564,-6.47 24.735,-21.034 24.735,-38.001Zm-119.474,108.193c-20.27,20.241 -59.115,21.816 -70.534,21.816c-11.428,0 -50.277,-1.575 -70.522,-21.82c-3.007,-3.008 -3.007,-7.882 0,-10.889c3.003,-2.999 7.882,-3.003 10.885,0c12.777,12.781 40.11,17.317 59.637,17.317c19.522,0 46.86,-4.536 59.657,-17.321c3.016,-2.999 7.886,-2.995 10.885,0.008c3.008,3.011 3.003,7.882 -0.008,10.889Zm-5.23,-48.781c-16.373,0 -29.701,-13.324 -29.701,-29.698c0,-16.381 13.328,-29.714 29.701,-29.714c16.378,0 29.706,13.333 29.706,29.714c0,16.374 -13.328,29.698 -29.706,29.698Zm-160.386,-29.702c0,-16.381 13.328,-29.71 29.714,-29.71c16.369,0 29.689,13.329 29.689,29.71c0,16.373 -13.32,29.693 -29.689,29.693c-16.386,0 -29.714,-13.32 -29.714,-29.693Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 13/12 on facebook"
+        href="https://facebook.com/sharer/sharer.php?u=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day02_131226%2f">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-106.468,0l0,-192.915l66.6,0l12.672,-82.621l-79.272,0l0,-53.617c0,-22.603 11.073,-44.636 46.58,-44.636l36.042,0l0,-70.34c0,0 -32.71,-5.582 -63.982,-5.582c-65.288,0 -107.96,39.569 -107.96,111.204l0,62.971l-72.573,0l0,82.621l72.573,0l0,192.915l-191.104,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 13/12 on whatsapp"
+        href="https://api.whatsapp.com/send?text=Learnings%20of%20the%20Day%2013%2f12%20-%20https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day02_131226%2f">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-58.673,127.703c-33.842,-33.881 -78.847,-52.548 -126.798,-52.568c-98.799,0 -179.21,80.405 -179.249,179.234c-0.013,31.593 8.241,62.428 23.927,89.612l-25.429,92.884l95.021,-24.925c26.181,14.28 55.659,21.807 85.658,21.816l0.074,0c98.789,0 179.206,-80.413 179.247,-179.243c0.018,-47.895 -18.61,-92.93 -52.451,-126.81Zm-126.797,275.782l-0.06,0c-26.734,-0.01 -52.954,-7.193 -75.828,-20.767l-5.441,-3.229l-56.386,14.792l15.05,-54.977l-3.542,-5.637c-14.913,-23.72 -22.791,-51.136 -22.779,-79.287c0.033,-82.142 66.867,-148.971 149.046,-148.971c39.793,0.014 77.199,15.531 105.329,43.692c28.128,28.16 43.609,65.592 43.594,105.4c-0.034,82.149 -66.866,148.983 -148.983,148.984Zm81.721,-111.581c-4.479,-2.242 -26.499,-13.075 -30.604,-14.571c-4.105,-1.495 -7.091,-2.241 -10.077,2.241c-2.986,4.483 -11.569,14.572 -14.182,17.562c-2.612,2.988 -5.225,3.364 -9.703,1.12c-4.479,-2.241 -18.91,-6.97 -36.017,-22.23c-13.314,-11.876 -22.304,-26.542 -24.916,-31.026c-2.612,-4.484 -0.279,-6.908 1.963,-9.14c2.016,-2.007 4.48,-5.232 6.719,-7.847c2.24,-2.615 2.986,-4.484 4.479,-7.472c1.493,-2.99 0.747,-5.604 -0.374,-7.846c-1.119,-2.241 -10.077,-24.288 -13.809,-33.256c-3.635,-8.733 -7.327,-7.55 -10.077,-7.688c-2.609,-0.13 -5.598,-0.158 -8.583,-0.158c-2.986,0 -7.839,1.121 -11.944,5.604c-4.105,4.484 -15.675,15.32 -15.675,37.364c0,22.046 16.048,43.342 18.287,46.332c2.24,2.99 31.582,48.227 76.511,67.627c10.685,4.615 19.028,7.371 25.533,9.434c10.728,3.41 20.492,2.929 28.209,1.775c8.605,-1.285 26.499,-10.833 30.231,-21.295c3.732,-10.464 3.732,-19.431 2.612,-21.298c-1.119,-1.869 -4.105,-2.99 -8.583,-5.232Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 13/12 on telegram"
+        href="https://telegram.me/share/url?text=Learnings%20of%20the%20Day%2013%2f12&amp;url=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day02_131226%2f">
+        <svg version="1.1" xml:space="preserve" viewBox="2 2 28 28" height="30px" width="30px" fill="currentColor">
+            <path
+                d="M26.49,29.86H5.5a3.37,3.37,0,0,1-2.47-1,3.35,3.35,0,0,1-1-2.47V5.48A3.36,3.36,0,0,1,3,3,3.37,3.37,0,0,1,5.5,2h21A3.38,3.38,0,0,1,29,3a3.36,3.36,0,0,1,1,2.46V26.37a3.35,3.35,0,0,1-1,2.47A3.38,3.38,0,0,1,26.49,29.86Zm-5.38-6.71a.79.79,0,0,0,.85-.66L24.73,9.24a.55.55,0,0,0-.18-.46.62.62,0,0,0-.41-.17q-.08,0-16.53,6.11a.59.59,0,0,0-.41.59.57.57,0,0,0,.43.52l4,1.24,1.61,4.83a.62.62,0,0,0,.63.43.56.56,0,0,0,.4-.17L16.54,20l4.09,3A.9.9,0,0,0,21.11,23.15ZM13.8,20.71l-1.21-4q8.72-5.55,8.78-5.55c.15,0,.23,0,.23.16a.18.18,0,0,1,0,.06s-2.51,2.3-7.52,6.8Z" />
+        </svg>
+    </a>
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Learnings of the Day 13/12 on ycombinator"
+        href="https://news.ycombinator.com/submitlink?t=Learnings%20of%20the%20Day%2013%2f12&u=https%3a%2f%2fCyber-Aju.github.io%2fBlog%2fposts%2fdevops_day02_131226%2f">
+        <svg version="1.1" xml:space="preserve" width="30px" height="30px" viewBox="0 0 512 512" fill="currentColor"
+            xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
+            <path
+                d="M449.446 0C483.971 0 512 28.03 512 62.554L512 449.446C512 483.97 483.97 512 449.446 512L62.554 512C28.03 512 0 483.97 0 449.446L0 62.554C0 28.03 28.029 0 62.554 0L449.446 0ZM183.8767 87.9921H121.8427L230.6673 292.4508V424.0079H281.3328V292.4508L390.1575 87.9921H328.1233L256 238.2489z" />
+        </svg>
+    </a>
+</div>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+    <span>&copy; 2026 <a href="https://Cyber-Aju.github.io/Blog/">Loner Bytes</a></span>
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
